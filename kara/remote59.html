@@ -4534,10 +4534,7 @@
       const m = document.getElementById('connectModal');
       m.style.display = (m.style.display === 'flex') ? 'none' : 'flex';
       if (m.style.display === 'flex') {
-        const isLoggedIn = Boolean(currentRoom);
-        document.getElementById('userConnectBox').style.display = isLoggedIn ? 'none' : 'block';
-        document.getElementById('connectBtn').style.display = isLoggedIn ? 'none' : 'inline-block';
-        document.getElementById('logoutBtn').style.display = isLoggedIn ? 'inline-block' : 'none';
+        updateConnectUI(Boolean(currentRoom));
       }
     }
 
