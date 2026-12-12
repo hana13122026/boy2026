@@ -4341,7 +4341,7 @@
         const isCurrent = activePlayingChannelNumber !== null && String(activePlayingChannelNumber) === String(ch.number);
         const itemDiv = document.createElement('div');
         itemDiv.className = 'tv-channel-item' + (isCurrent ? ' playing' : '');
-        itemDiv.onclick = () => switchTvChannel(ch);
+        itemDiv.onclick = () => playIptvChannelOnTv(ch);
         const logoBox = document.createElement('div');
         logoBox.className = 'tv-logo-box';
         if (ch.logo) { const img = document.createElement('img'); img.src = ch.logo; img.onerror = () => { logoBox.style.display = 'none'; }; logoBox.appendChild(img); } else { logoBox.style.display = 'none'; }
@@ -4355,16 +4355,24 @@
       });
     }
 
-    function switchTvChannel(ch) {
-      if (!currentRoom) return showToast("⚠️ Bạn chưa kết nối mã TV!");
-      if (!ch?.url) return showToast("⚠️ Kênh này chưa có link phát!");
-      activePlayingChannelNumber = ch.number;
-      db.ref(`rooms/${currentRoom}/command`).set({ type: 'SWITCH_TV_CHANNEL', channelNumber: ch.number, number: ch.number, channelName: ch.name, title: ch.name, name: ch.name, url: ch.url, logo: ch.logo || '', group: ch.group || '', clearKey: ch.clearKey || '', date: ch.date || '', time: Date.now() }).then(() => {
-        showToast(`📺 Đang chuyển sang ${ch.name}`);
-        renderIptvChannels(document.getElementById('searchInput').value.trim());
-      });
-    }
-
+    function playIptvChannelOnTv(channel) {
+  if (!currentRoom || !channel) return showToast("⚠️ Bạn chưa kết nối TV!");
+  activePlayingChannelNumber = channel.number;
+  db.ref(`rooms/${currentRoom}/iptv_command`).set({
+    action: 'play',
+    index: channel.index,
+    number: channel.number,
+    name: channel.name,
+    logo: channel.logo || '',
+    url: channel.url || '',
+    clearKey: channel.clearKey || '',
+    date: channel.date || '',
+    timestamp: Date.now()
+  }).then(() => {
+    showToast(`📺 Đang phát: ${channel.number}. ${channel.name}`);
+    renderIptvChannels(document.getElementById('searchInput').value.trim());
+  });
+}
     function getSourceTabLabel(src) {
       switch (src) {
         case 'soundcloud': return '☁️ SoundCloud';
