@@ -4678,6 +4678,7 @@
     function clearRoomCode() {
       localStorage.removeItem('tvRoomCode');
       currentRoom = null;
+      updateConnectUI(false);
       if (localSongsRef && localSongsListener) { localSongsRef.off('value', localSongsListener); localSongsRef = null; localSongsListener = null; }
       detachIptvChannelsListener(); detachOnlineMusicListener();
       localSongsOrderedList = []; remoteLocalSongsMap = {}; iptvChannelsList = []; onlineMusicList = []; remoteOnlineSongsMap = {};
