@@ -4650,6 +4650,33 @@
     function openTVLink() {
     
     }
+    function updateConnectUI(connected) {
+      const box = document.getElementById('userConnectBox');
+      const input = document.getElementById('userCodeInput');
+      const connectBtn = document.getElementById('connectBtn');
+      const logoutBtn = document.getElementById('logoutBtn');
+
+      if (box) {
+        box.style.display = 'block';
+        box.style.opacity = connected ? '0.65' : '1';
+      }
+      if (input) {
+        if (connected && currentRoom) {
+          input.value = currentRoom;
+        }
+        input.disabled = Boolean(connected);
+      }
+      if (connectBtn) {
+        connectBtn.style.display = 'inline-block';
+        connectBtn.innerText = connected ? '🔒 Đã kết nối' : '✅ Kết nối';
+        connectBtn.disabled = Boolean(connected);
+        connectBtn.style.opacity = connected ? '0.65' : '1';
+        connectBtn.style.cursor = connected ? 'not-allowed' : 'pointer';
+      }
+      if (logoutBtn) {
+        logoutBtn.style.display = connected ? 'block' : 'none';
+      }
+    }
 
     function clearRoomCode() {
       localStorage.removeItem('tvRoomCode');
