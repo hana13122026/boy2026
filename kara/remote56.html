@@ -4266,7 +4266,7 @@
         scOptions.style.display = 'flex';
         dmFavBar.classList.remove('active');
         categoryBar.classList.remove('active');
-        onlineTabBtn.textContent = '☁️ SoundCloud Online';
+        onlineTabBtn.textContent = '☁️ SoundCloud';
         if (document.getElementById('scFavoriteCheckbox')?.checked) { favBox.classList.add('active'); favLinkInput.placeholder = 'Dán link SoundCloud yêu thích...'; }
       } else if (isDM) {
         titleEl.textContent = 'KaraHana Dailymotion';
@@ -4275,7 +4275,7 @@
         scOptions.style.display = 'none';
         dmFavBar.classList.add('active');
         if (dmKaraokeLabel) dmKaraokeLabel.style.display = 'inline-flex';
-        onlineTabBtn.textContent = '🎬 Dailymotion Online';
+        onlineTabBtn.textContent = '🎬 Dailymotion';
         updateDmFavCountBadge();
         if (document.getElementById('dmFavoriteCheckbox')?.checked) { favBox.classList.add('active'); favLinkInput.placeholder = 'Dán link hoặc ID Dailymotion yêu thích...'; }
       } else if (isFB) {
