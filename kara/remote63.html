@@ -4684,7 +4684,7 @@
       showToast(`✅ Đã cập nhật ${fresh500.length} bài SoundCloud`);
     }
 
-    function applyMusicSourceUI() {
+      function applyMusicSourceUI() {
       const body = document.body;
       body.classList.remove('source-soundcloud', 'source-tv', 'source-online-music', 'source-zing-mp3', 'source-dailymotion', 'source-facebook');
       const titleEl = document.getElementById('mainSourceTitle');
@@ -4820,8 +4820,9 @@
         if (favLinkInput) favLinkInput.placeholder = 'Dán link hoặc ID YouTube yêu thích...';
         if (plInput) plInput.style.display = document.getElementById('playlistCheckbox')?.checked ? 'block' : 'none';
         if (searchInput) searchInput.placeholder = 'Nhập tên bài hát...';
-        updateYtToolbarUI();       
+        updateYtToolbarUI();
       }
+
       const onlineTabBtn = document.getElementById('onlineTabBtn');
       if (onlineTabBtn) {
         const tabLabels = {
