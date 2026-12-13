@@ -4822,38 +4822,6 @@
         if (searchInput) searchInput.placeholder = 'Nhập tên bài hát...';
         updateYtToolbarUI();
       }
-      else {
-        currentMusicSource = 'youtube';
-        if (titleEl) titleEl.textContent = 'KaraHana Jukebox';
-        if (ytBox) ytBox.style.display = 'flex';
-        if (scBox) scBox.style.display = 'none';
-        if (dmFavBar) dmFavBar.classList.remove('active');
-        if (onlineMusicBox) onlineMusicBox.classList.remove('active');
-        if (tvBar) { tvBar.classList.remove('active'); tvBar.innerHTML = ''; }
-        const isFav = document.getElementById('favoriteCheckbox')?.checked;
-        const isPl = document.getElementById('playlistCheckbox')?.checked;
-        if (favBox) favBox.classList.toggle('active', Boolean(isFav));
-        if (playlistLinkInput) playlistLinkInput.style.display = isPl ? 'block' : 'none';
-        if (searchInput) searchInput.placeholder = 'Nhập tên bài hát...';
-        updateYtToolbarUI(
-          (activeYtFeedMode === 'live' && liveFeedCache.length > 0)
-            ? `${liveFeedCache.length}/${YT_TARGET_COUNT} kênh`
-            : (allSuggestionsCache.length > 0 ? `${allSuggestionsCache.length}/${YT_TARGET_COUNT} bài` : '')
-        );
-      }
-      const onlineTabBtn = document.getElementById('onlineTabBtn');
-      if (onlineTabBtn) {
-        const tabLabels = {
-          youtube: 'YouTube Online',
-          soundcloud: 'SoundCloud Online',
-          dailymotion: 'Dailymotion Online',
-          facebook: 'Facebook Online',
-          tv: 'Tivi Online',
-          online_music: 'Nhạc Online',
-          zing_mp3: 'MP3 Zing Online'
-        };
-        onlineTabBtn.textContent = tabLabels[currentMusicSource] || 'YouTube Online';
-      }
     }
 
     async function selectMusicSource(source) {
