@@ -4820,8 +4820,9 @@
         if (favLinkInput) favLinkInput.placeholder = 'Dán link hoặc ID YouTube yêu thích...';
         if (plInput) plInput.style.display = document.getElementById('playlistCheckbox')?.checked ? 'block' : 'none';
         if (searchInput) searchInput.placeholder = 'Nhập tên bài hát...';
-        updateYtToolbarUI();
-              const onlineTabBtn = document.getElementById('onlineTabBtn');
+        updateYtToolbarUI();       
+      }
+      const onlineTabBtn = document.getElementById('onlineTabBtn');
       if (onlineTabBtn) {
         const tabLabels = {
           youtube: 'YouTube Online',
@@ -4833,7 +4834,6 @@
           zing_mp3: 'MP3 Zing Online'
         };
         onlineTabBtn.textContent = tabLabels[currentMusicSource] || 'YouTube Online';
-      }
       }
     }
 
