@@ -4740,17 +4740,7 @@
       db.ref(`rooms/${currentRoom}/command`).set({ type: cmd, time: Date.now() });
       showToast("⚡ Lệnh: " + cmd);
     }
-function sendVolumeCommand(cmd, label) {
-  if (!currentRoom) return showToast("⚠️ Bạn chưa kết nối!");
-  db.ref(`rooms/${currentRoom}/command`).set({
-    type: cmd,
-    message: label,
-    showOverlay: true,
-    time: Date.now()
-  });
-  showToast(`⚡ ${label}`);
-}
-    
+  
     function togglePlayPause() {
       if (!currentRoom) return showToast("⚠️ Bạn chưa kết nối!");
       isPlayingState = !isPlayingState;
