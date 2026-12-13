@@ -4685,144 +4685,135 @@
     }
 
       function applyMusicSourceUI() {
-      const body = document.body;
-      body.classList.remove('source-soundcloud', 'source-tv', 'source-online-music', 'source-zing-mp3', 'source-dailymotion', 'source-facebook');
       const titleEl = document.getElementById('mainSourceTitle');
-      const ytOpts = document.getElementById('youtubeOptionsBox');
-      const scOpts = document.getElementById('soundcloudOptionsBox');
+      const ytBox = document.getElementById('youtubeOptionsBox');
+      const scBox = document.getElementById('soundcloudOptionsBox');
       const dmFavBar = document.getElementById('dailymotionFavBar');
-      const dmKaraokeLabel = document.getElementById('dmKaraokeFilterLabel');
-      const fbDefaultLabel = document.getElementById('fbDefaultListLabel');
-      const fbImportLabel = document.getElementById('fbImportLinkLabel');
-      const fbKaraokeLabel = document.getElementById('fbKaraokeFilterLabel');
-      const tvCatBar = document.getElementById('tvCategoryBar');
-      const searchInput = document.getElementById('searchInput');
-      const voiceBtn = document.getElementById('voiceSearchBtn');
-      const searchSubmitBtn = document.querySelector('.search-box > button');
+      const dmKarLabel = document.getElementById('dmKaraokeFilterLabel');
+      const fbDefLabel = document.getElementById('fbDefaultListLabel');
+      const fbImpLabel = document.getElementById('fbImportLinkLabel');
+      const fbKarLabel = document.getElementById('fbKaraokeFilterLabel');
       const favBox = document.getElementById('favoriteInputBox');
-      const favLinkInput = document.getElementById('favoriteLinkInput');
       const onlineMusicBox = document.getElementById('onlineMusicInputBox');
-      const onlineTabBtn = document.getElementById('onlineTabBtn');
-      const offlineTabBtn = document.getElementById('offlineTabBtn');
-      const plInput = document.getElementById('playlistLinkInput');
+      const searchInput = document.getElementById('searchInput');
+      const playlistLinkInput = document.getElementById('playlistLinkInput');
+      const tvBar = document.getElementById('tvCategoryBar');
 
-      if (onlineTabBtn) onlineTabBtn.style.display = '';
-      if (offlineTabBtn) offlineTabBtn.style.display = '';
-      if (voiceBtn) voiceBtn.style.display = 'flex';
-      if (searchSubmitBtn) searchSubmitBtn.style.display = '';
-      if (searchInput) { searchInput.style.display = ''; searchInput.placeholder = 'Nhập tên bài hát...'; }
-      if (onlineMusicBox) onlineMusicBox.classList.remove('active');
+      document.body.classList.remove('source-soundcloud', 'source-tv', 'source-online-music', 'source-zing-mp3', 'source-dailymotion', 'source-facebook');
+      if (currentMusicSource === 'soundcloud') document.body.classList.add('source-soundcloud');
+      else if (currentMusicSource === 'tv') document.body.classList.add('source-tv');
+      else if (currentMusicSource === 'online_music') document.body.classList.add('source-online-music');
+      else if (currentMusicSource === 'zing_mp3') document.body.classList.add('source-zing-mp3');
+      else if (currentMusicSource === 'dailymotion') document.body.classList.add('source-dailymotion');
+      else if (currentMusicSource === 'facebook') document.body.classList.add('source-facebook');
+
+      updateDmFavCountBadge();
 
       if (currentMusicSource === 'soundcloud') {
-        body.classList.add('source-soundcloud');
-        if (titleEl) titleEl.textContent = 'KaraHana SoundCloud';
-        if (ytOpts) ytOpts.style.display = 'none';
-        if (scOpts) scOpts.style.display = 'flex';
+        if (titleEl) titleEl.textContent = 'KaraHana Jukebox - SoundCloud';
+        if (ytBox) ytBox.style.display = 'none';
+        if (scBox) scBox.style.display = 'flex';
         if (dmFavBar) dmFavBar.classList.remove('active');
-        if (dmKaraokeLabel) dmKaraokeLabel.style.display = 'none';
-        if (fbDefaultLabel) fbDefaultLabel.style.display = 'none';
-        if (fbImportLabel) fbImportLabel.style.display = 'none';
-        if (fbKaraokeLabel) fbKaraokeLabel.style.display = 'none';
-        if (tvCatBar) { tvCatBar.classList.remove('active'); tvCatBar.innerHTML = ''; }
-        if (plInput) plInput.style.display = 'none';
-        const isScFav = Boolean(document.getElementById('scFavoriteCheckbox')?.checked);
-        if (searchInput) searchInput.placeholder = isScFav ? 'Lọc trong danh sách Yêu thích SoundCloud...' : 'Nhập tên bài hát SoundCloud...';
-        if (favBox) { favBox.classList.remove('fb-default-box'); favBox.classList.toggle('active', isScFav); }
-        if (favLinkInput) favLinkInput.placeholder = 'Dán link bài hát SoundCloud yêu thích...';
+        if (favBox) favBox.classList.remove('active');
+        if (onlineMusicBox) onlineMusicBox.classList.remove('active');
+        if (tvBar) { tvBar.classList.remove('active'); tvBar.innerHTML = ''; }
+        if (playlistLinkInput) playlistLinkInput.style.display = 'none';
+        if (searchInput) searchInput.placeholder = 'Nhập tên bài hát trên SoundCloud...';
         updateYtToolbarUI('');
       } else if (currentMusicSource === 'dailymotion') {
-        body.classList.add('source-dailymotion');
-        if (titleEl) titleEl.textContent = 'KaraHana Dailymotion';
-        if (ytOpts) ytOpts.style.display = 'none';
-        if (scOpts) scOpts.style.display = 'none';
+        if (titleEl) titleEl.textContent = 'KaraHana Jukebox - Dailymotion';
+        if (ytBox) ytBox.style.display = 'none';
+        if (scBox) scBox.style.display = 'none';
         if (dmFavBar) dmFavBar.classList.add('active');
-        if (dmKaraokeLabel) dmKaraokeLabel.style.display = 'inline-flex';
-        if (fbDefaultLabel) fbDefaultLabel.style.display = 'none';
-        if (fbImportLabel) fbImportLabel.style.display = 'none';
-        if (fbKaraokeLabel) fbKaraokeLabel.style.display = 'none';
-        if (favBox) { favBox.classList.remove('fb-default-box'); favBox.classList.remove('active'); }
-        if (plInput) plInput.style.display = 'none';
-        if (searchInput) searchInput.placeholder = 'Nhập từ khóa tìm kiếm trên Dailymotion...';
-        updateDmFavCountBadge();
+        if (dmKarLabel) dmKarLabel.style.display = 'inline-flex';
+        if (fbDefLabel) fbDefLabel.style.display = 'none';
+        if (fbImpLabel) fbImpLabel.style.display = 'none';
+        if (fbKarLabel) fbKarLabel.style.display = 'none';
+        const dmCb = document.getElementById('dmFavoriteCheckbox');
+        if (dmCb) dmCb.checked = localStorage.getItem('dmFavoriteCheckbox') === 'true';
+        const dmKarCb = document.getElementById('dmKaraokeCheckbox');
+        if (dmKarCb) dmKarCb.checked = localStorage.getItem(DM_KARAOKE_MODE_KEY) === 'true';
+        if (favBox) favBox.classList.remove('active');
+        if (onlineMusicBox) onlineMusicBox.classList.remove('active');
+        if (playlistLinkInput) playlistLinkInput.style.display = 'none';
+        if (searchInput) searchInput.placeholder = 'Tìm trên Dailymotion hoặc dán link / ID...';
         updateYtToolbarUI('');
       } else if (currentMusicSource === 'facebook') {
-        body.classList.add('source-facebook');
-        if (titleEl) titleEl.textContent = 'KaraHana Facebook';
-        if (ytOpts) ytOpts.style.display = 'none';
-        if (scOpts) scOpts.style.display = 'none';
+        if (titleEl) titleEl.textContent = 'KaraHana Jukebox - Facebook';
+        if (ytBox) ytBox.style.display = 'none';
+        if (scBox) scBox.style.display = 'none';
         if (dmFavBar) dmFavBar.classList.add('active');
-        if (dmKaraokeLabel) dmKaraokeLabel.style.display = 'none';
-        if (fbDefaultLabel) fbDefaultLabel.style.display = 'inline-flex';
-        if (fbImportLabel) fbImportLabel.style.display = 'inline-flex';
-        if (fbKaraokeLabel) fbKaraokeLabel.style.display = 'inline-flex';
-        if (plInput) plInput.style.display = 'none';
-        if (searchInput) searchInput.placeholder = isFacebookKaraokeMode() ? 'Tìm karaoke trên Facebook...' : 'Nhập từ khóa tìm kiếm hoặc dán link Facebook...';
-        updateDmFavCountBadge();
+        if (dmKarLabel) dmKarLabel.style.display = 'none';
+        if (fbDefLabel) fbDefLabel.style.display = 'inline-flex';
+        if (fbImpLabel) fbImpLabel.style.display = 'inline-flex';
+        if (fbKarLabel) fbKarLabel.style.display = 'inline-flex';
+        const fbFavCb = document.getElementById('dmFavoriteCheckbox');
+        if (fbFavCb) fbFavCb.checked = localStorage.getItem(FB_FAV_MODE_KEY) === 'true';
+        const fbDefCb = document.getElementById('fbDefaultListCheckbox');
+        if (fbDefCb) fbDefCb.checked = localStorage.getItem(FB_DEFAULT_MODE_KEY) === 'true';
+        const fbImpCb = document.getElementById('fbImportLinkCheckbox');
+        if (fbImpCb) fbImpCb.checked = localStorage.getItem(FB_IMPORT_MODE_KEY) === 'true';
+        const fbKarCb = document.getElementById('fbKaraokeCheckbox');
+        if (fbKarCb) fbKarCb.checked = localStorage.getItem(FB_KARAOKE_MODE_KEY) === 'true';
+        if (onlineMusicBox) onlineMusicBox.classList.remove('active');
+        if (playlistLinkInput) playlistLinkInput.style.display = 'none';
         syncFbFavoriteBoxVisibility();
-        updateYtToolbarUI('');
-      } else if (currentMusicSource === 'zing_mp3') {
-        body.classList.add('source-zing-mp3');
-        if (titleEl) titleEl.textContent = 'KaraHana MP3 Zing';
-        if (ytOpts) ytOpts.style.display = 'none';
-        if (scOpts) scOpts.style.display = 'none';
-        if (dmFavBar) dmFavBar.classList.remove('active');
-        if (dmKaraokeLabel) dmKaraokeLabel.style.display = 'none';
-        if (fbDefaultLabel) fbDefaultLabel.style.display = 'none';
-        if (fbImportLabel) fbImportLabel.style.display = 'none';
-        if (fbKaraokeLabel) fbKaraokeLabel.style.display = 'none';
-        if (tvCatBar) { tvCatBar.classList.remove('active'); tvCatBar.innerHTML = ''; }
-        if (favBox) { favBox.classList.remove('fb-default-box'); favBox.classList.remove('active'); }
-        if (plInput) plInput.style.display = 'none';
-        if (searchInput) searchInput.placeholder = 'Nhập tên bài hát hoặc ca sĩ MP3 Zing...';
+        if (searchInput) {
+          searchInput.placeholder = isFacebookKaraokeMode()
+            ? 'Tìm karaoke trên Facebook...'
+            : 'Nhập từ khóa tìm kiếm hoặc dán link Facebook...';
+        }
         updateYtToolbarUI('');
       } else if (currentMusicSource === 'tv') {
-        body.classList.add('source-tv');
-        if (titleEl) titleEl.textContent = 'KaraHana Tivi Online';
-        if (ytOpts) ytOpts.style.display = 'none';
-        if (scOpts) scOpts.style.display = 'none';
+        if (titleEl) titleEl.textContent = 'KaraHana Jukebox - Tivi online';
+        if (ytBox) ytBox.style.display = 'none';
+        if (scBox) scBox.style.display = 'none';
         if (dmFavBar) dmFavBar.classList.remove('active');
-        if (dmKaraokeLabel) dmKaraokeLabel.style.display = 'none';
-        if (fbDefaultLabel) fbDefaultLabel.style.display = 'none';
-        if (fbImportLabel) fbImportLabel.style.display = 'none';
-        if (fbKaraokeLabel) fbKaraokeLabel.style.display = 'none';
-        if (favBox) { favBox.classList.remove('fb-default-box'); favBox.classList.remove('active'); }
-        if (plInput) plInput.style.display = 'none';
-        if (searchInput) searchInput.placeholder = 'Tìm kênh Tivi (VD: VTV1, HTV7, Vĩnh Long)...';
+        if (favBox) favBox.classList.remove('active');
+        if (onlineMusicBox) onlineMusicBox.classList.remove('active');
+        if (playlistLinkInput) playlistLinkInput.style.display = 'none';
+        if (searchInput) searchInput.placeholder = 'Tìm kênh Tivi (số kênh, tên kênh, nhóm)...';
         updateYtToolbarUI('');
-        renderIptvCategoryBar(iptvChannelsList);
       } else if (currentMusicSource === 'online_music') {
-        body.classList.add('source-online-music');
-        if (titleEl) titleEl.textContent = 'KaraHana Nhạc Online';
-        if (ytOpts) ytOpts.style.display = 'none';
-        if (scOpts) scOpts.style.display = 'none';
+        if (titleEl) titleEl.textContent = 'KaraHana Jukebox - Nhạc online';
+        if (ytBox) ytBox.style.display = 'none';
+        if (scBox) scBox.style.display = 'none';
         if (dmFavBar) dmFavBar.classList.remove('active');
-        if (dmKaraokeLabel) dmKaraokeLabel.style.display = 'none';
-        if (fbDefaultLabel) fbDefaultLabel.style.display = 'none';
-        if (fbImportLabel) fbImportLabel.style.display = 'none';
-        if (fbKaraokeLabel) fbKaraokeLabel.style.display = 'none';
-        if (favBox) { favBox.classList.remove('fb-default-box'); favBox.classList.remove('active'); }
-        if (plInput) plInput.style.display = 'none';
+        if (favBox) favBox.classList.remove('active');
         if (onlineMusicBox) onlineMusicBox.classList.add('active');
-        if (searchInput) searchInput.placeholder = 'Tìm bài nhạc online hoặc thể loại...';
+        if (playlistLinkInput) playlistLinkInput.style.display = 'none';
+        if (searchInput) searchInput.placeholder = 'Tìm Nhạc online (số bài, tên bài, thể loại)...';
         updateYtToolbarUI('');
-        renderOnlineMusicCategoryBar(onlineMusicList);
-      } else {
-        if (titleEl) titleEl.textContent = 'KaraHana Jukebox';
-        if (ytOpts) ytOpts.style.display = 'flex';
-        if (scOpts) scOpts.style.display = 'none';
+      } else if (currentMusicSource === 'zing_mp3') {
+        if (titleEl) titleEl.textContent = 'KaraHana Jukebox - MP3 Zing';
+        if (ytBox) ytBox.style.display = 'none';
+        if (scBox) scBox.style.display = 'none';
         if (dmFavBar) dmFavBar.classList.remove('active');
-        if (dmKaraokeLabel) dmKaraokeLabel.style.display = 'none';
-        if (fbDefaultLabel) fbDefaultLabel.style.display = 'none';
-        if (fbImportLabel) fbImportLabel.style.display = 'none';
-        if (fbKaraokeLabel) fbKaraokeLabel.style.display = 'none';
-        if (tvCatBar) { tvCatBar.classList.remove('active'); tvCatBar.innerHTML = ''; }
-        if (favBox) { favBox.classList.remove('fb-default-box'); favBox.classList.toggle('active', Boolean(document.getElementById('favoriteCheckbox')?.checked)); }
-        if (favLinkInput) favLinkInput.placeholder = 'Dán link hoặc ID YouTube yêu thích...';
-        if (plInput) plInput.style.display = document.getElementById('playlistCheckbox')?.checked ? 'block' : 'none';
+        if (favBox) favBox.classList.remove('active');
+        if (onlineMusicBox) onlineMusicBox.classList.remove('active');
+        if (tvBar) { tvBar.classList.remove('active'); tvBar.innerHTML = ''; }
+        if (playlistLinkInput) playlistLinkInput.style.display = 'none';
+        if (searchInput) searchInput.placeholder = 'Nhập tên bài hát trên MP3 Zing...';
+        updateYtToolbarUI('');
+      } else {
+        currentMusicSource = 'youtube';
+        if (titleEl) titleEl.textContent = 'KaraHana Jukebox';
+        if (ytBox) ytBox.style.display = 'flex';
+        if (scBox) scBox.style.display = 'none';
+        if (dmFavBar) dmFavBar.classList.remove('active');
+        if (onlineMusicBox) onlineMusicBox.classList.remove('active');
+        if (tvBar) { tvBar.classList.remove('active'); tvBar.innerHTML = ''; }
+        const isFav = document.getElementById('favoriteCheckbox')?.checked;
+        const isPl = document.getElementById('playlistCheckbox')?.checked;
+        if (favBox) favBox.classList.toggle('active', Boolean(isFav));
+        if (playlistLinkInput) playlistLinkInput.style.display = isPl ? 'block' : 'none';
         if (searchInput) searchInput.placeholder = 'Nhập tên bài hát...';
-        updateYtToolbarUI();
+        updateYtToolbarUI(
+          (activeYtFeedMode === 'live' && liveFeedCache.length > 0)
+            ? `${liveFeedCache.length}/${YT_TARGET_COUNT} kênh`
+            : (allSuggestionsCache.length > 0 ? `${allSuggestionsCache.length}/${YT_TARGET_COUNT} bài` : '')
+        );
       }
-
       const onlineTabBtn = document.getElementById('onlineTabBtn');
       if (onlineTabBtn) {
         const tabLabels = {
@@ -4837,7 +4828,7 @@
         onlineTabBtn.textContent = tabLabels[currentMusicSource] || 'YouTube Online';
       }
     }
-
+      
     async function selectMusicSource(source) {
       const validSources = ['youtube', 'soundcloud', 'dailymotion', 'facebook', 'tv', 'online_music', 'zing_mp3'];
       const nextSource = validSources.includes(source) ? source : 'youtube';
