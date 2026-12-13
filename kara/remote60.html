@@ -4460,6 +4460,19 @@
         else if (currentMusicSource === 'zing_mp3') titleEl.textContent = 'KaraHana MP3 Zing';
         else titleEl.textContent = 'KaraHana Jukebox';
       }
+      const onlineTabBtn = document.getElementById('onlineTabBtn');
+if (onlineTabBtn) {
+  const tabLabels = {
+    youtube: 'YouTube Online',
+    soundcloud: 'SoundCloud Online',
+    dailymotion: 'Dailymotion Online',
+    facebook: 'Facebook Online',
+    tv: 'Tivi Online',
+    online_music: 'Nhạc Online',
+    zing_mp3: 'MP3 Zing Online'
+  };
+  onlineTabBtn.textContent = tabLabels[currentMusicSource] || 'YouTube Online';
+}
 
       if (ytBox) ytBox.style.display = currentMusicSource === 'youtube' ? 'flex' : 'none';
       if (scBox) scBox.style.display = currentMusicSource === 'soundcloud' ? 'flex' : 'none';
