@@ -4771,6 +4771,22 @@
       });
     }
 
+    function showVolNotice(text) {
+  let box = document.getElementById('volNoticeBox');
+  if (!box) {
+    box = document.createElement('div');
+    box.id = 'volNoticeBox';
+    box.style.cssText = 'position:fixed;top:16px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.85);color:#fff;padding:8px 16px;border-radius:20px;font-size:14px;z-index:99999;pointer-events:none;transition:opacity 0.2s;';
+    document.body.appendChild(box);
+  }
+  box.textContent = text;
+  box.style.opacity = '1';
+  clearTimeout(window._volNoticeTimer);
+  window._volNoticeTimer = setTimeout(() => {
+    box.style.opacity = '0';
+  }, 1500);
+}
+
     function shuffleArray(arr) {
       const a = Array.isArray(arr) ? arr.slice() : [];
       for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
