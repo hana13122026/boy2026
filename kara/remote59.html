@@ -4745,7 +4745,7 @@
       if (!currentRoom) return showToast("⚠️ Bạn chưa kết nối!");
       isPlayingState = !isPlayingState;
       document.getElementById('playPauseBtn').textContent = isPlayingState ? '▶' : '⏸';
-      sendCommand('TOGGLE_PLAY');
+      sendCommand(isPlayingState ? 'PLAY' : 'PAUSE');
     }
 
     function toggleKaraokeCheckbox() {
