@@ -4516,6 +4516,19 @@
             ? `${liveFeedCache.length}/${YT_TARGET_COUNT} kênh`
             : (allSuggestionsCache.length > 0 ? `${allSuggestionsCache.length}/${YT_TARGET_COUNT} bài` : '')
         );
+        const onlineTabBtn = document.getElementById('onlineTabBtn');
+      if (onlineTabBtn) {
+        const tabLabels = {
+          youtube: 'YouTube Online',
+          soundcloud: 'SoundCloud Online',
+          dailymotion: 'Dailymotion Online',
+          facebook: 'Facebook Online',
+          tv: 'Tivi Online',
+          online_music: 'Nhạc Online',
+          zing_mp3: 'MP3 Zing Online'
+        };
+        onlineTabBtn.textContent = tabLabels[currentMusicSource] || 'YouTube Online';
+      }
       }
     }
 
