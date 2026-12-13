@@ -4821,6 +4821,19 @@
         if (plInput) plInput.style.display = document.getElementById('playlistCheckbox')?.checked ? 'block' : 'none';
         if (searchInput) searchInput.placeholder = 'Nhập tên bài hát...';
         updateYtToolbarUI();
+              const onlineTabBtn = document.getElementById('onlineTabBtn');
+      if (onlineTabBtn) {
+        const tabLabels = {
+          youtube: 'YouTube Online',
+          soundcloud: 'SoundCloud Online',
+          dailymotion: 'Dailymotion Online',
+          facebook: 'Facebook Online',
+          tv: 'Tivi Online',
+          online_music: 'Nhạc Online',
+          zing_mp3: 'MP3 Zing Online'
+        };
+        onlineTabBtn.textContent = tabLabels[currentMusicSource] || 'YouTube Online';
+      }
       }
     }
 
