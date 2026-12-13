@@ -4354,7 +4354,7 @@
         const isCurrent = activePlayingChannelNumber !== null && String(activePlayingChannelNumber) === String(ch.number);
         const itemDiv = document.createElement('div');
         itemDiv.className = 'tv-channel-item' + (isCurrent ? ' playing' : '');
-        itemDiv.onclick = () => switchTvChannel(ch);
+        itemDiv.onclick = () => playIptvChannelOnTv(ch);
         const logoBox = document.createElement('div');
         logoBox.className = 'tv-logo-box';
         if (ch.logo) { const img = document.createElement('img'); img.src = ch.logo; img.onerror = () => { logoBox.style.display = 'none'; }; logoBox.appendChild(img); } else { logoBox.style.display = 'none'; }
@@ -4368,15 +4368,24 @@
       });
     }
 
-    function switchTvChannel(ch) {
-      if (!currentRoom) return showToast("⚠️ Bạn chưa kết nối mã phòng TV!");
-      if (!ch?.url) return showToast("⚠️ Kênh này chưa có link stream!");
-      activePlayingChannelNumber = ch.number;
-      db.ref(`rooms/${currentRoom}/command`).set({ type: 'PLAY_TV_CHANNEL', channelIndex: ch.index, channelNumber: ch.number, channelName: ch.name, url: ch.url, logo: ch.logo || '', group: ch.group || '', clearKey: ch.clearKey || '', date: ch.date || '', time: Date.now() }).then(() => {
-        showToast(`📺 Đang chuyển sang kênh: ${ch.name}`);
-        if (currentMusicSource === 'tv') renderIptvChannels(document.getElementById('searchInput').value.trim());
-      });
-    }
+    function playIptvChannelOnTv(channel) {
+  if (!currentRoom || !channel) return showToast("⚠️ Bạn chưa kết nối TV!");
+  activePlayingChannelNumber = channel.number;
+  db.ref(`rooms/${currentRoom}/iptv_command`).set({
+    action: 'play',
+    index: channel.index,
+    number: channel.number,
+    name: channel.name,
+    logo: channel.logo || '',
+    url: channel.url || '',
+    clearKey: channel.clearKey || '',
+    date: channel.date || '',
+    timestamp: Date.now()
+  }).then(() => {
+    showToast(`📺 Đang phát: ${channel.number}. ${channel.name}`);
+    renderIptvChannels(document.getElementById('searchInput').value.trim());
+  });
+}
 
     function detachLocalSongsListener() {
       if (localSongsRef && localSongsListener) { try { localSongsRef.off('value', localSongsListener); } catch (e) {} }
