@@ -4821,8 +4821,7 @@
         if (plInput) plInput.style.display = document.getElementById('playlistCheckbox')?.checked ? 'block' : 'none';
         if (searchInput) searchInput.placeholder = 'Nhập tên bài hát...';
         updateYtToolbarUI();
-      }
-      const onlineTabBtn = document.getElementById('onlineTabBtn');
+        const onlineTabBtn = document.getElementById('onlineTabBtn');
   if (onlineTabBtn) {
     const tabLabels = {
       youtube: 'YouTube Online',
@@ -4835,6 +4834,7 @@
     };
     onlineTabBtn.textContent = tabLabels[currentMusicSource] || 'YouTube Online';
   }
+      }
     }
 
     async function selectMusicSource(source) {
