@@ -4355,7 +4355,7 @@
         const isCurrent = activePlayingChannelNumber !== null && String(activePlayingChannelNumber) === String(ch.number);
         const itemDiv = document.createElement('div');
         itemDiv.className = 'tv-channel-item' + (isCurrent ? ' playing' : '');
-        itemDiv.onclick = () => switchTvChannel(ch);
+        itemDiv.onclick = () => playIptvChannelOnTv(ch);
         const logoBox = document.createElement('div');
         logoBox.className = 'tv-logo-box';
         if (ch.logo) { const img = document.createElement('img'); img.src = ch.logo; img.onerror = () => { logoBox.style.display = 'none'; }; logoBox.appendChild(img); } else { logoBox.style.display = 'none'; }
@@ -4369,15 +4369,24 @@
       });
     }
 
-    function switchTvChannel(channel) {
-      if (!currentRoom) return showToast("⚠️ Bạn chưa kết nối mã phòng TV!");
-      if (!channel?.url) return showToast("⚠️ Kênh này chưa có link stream!");
-      activePlayingChannelNumber = channel.number;
-      db.ref(`rooms/${currentRoom}/command`).set({ type: 'SWITCH_TV_CHANNEL', channelIndex: channel.index, channelNumber: channel.number, channelName: channel.name, channelUrl: channel.url, channelLogo: channel.logo || '', clearKey: channel.clearKey || '', date: channel.date || '', time: Date.now() }).then(() => {
-        showToast(`📺 Đang chuyển sang ${channel.name} (#${channel.number})`);
-        renderIptvChannels(document.getElementById('searchInput').value.trim());
-      });
-    }
+    function playIptvChannelOnTv(channel) {
+  if (!currentRoom || !channel) return showToast("⚠️ Bạn chưa kết nối TV!");
+  activePlayingChannelNumber = channel.number;
+  db.ref(`rooms/${currentRoom}/iptv_command`).set({
+    action: 'play',
+    index: channel.index,
+    number: channel.number,
+    name: channel.name,
+    logo: channel.logo || '',
+    url: channel.url || '',
+    clearKey: channel.clearKey || '',
+    date: channel.date || '',
+    timestamp: Date.now()
+  }).then(() => {
+    showToast(`📺 Đang phát: ${channel.number}. ${channel.name}`);
+    renderIptvChannels(document.getElementById('searchInput').value.trim());
+  });
+}
 
     function applyMusicSourceUI() {
       const body = document.body;
