@@ -5440,27 +5440,31 @@
     }
 
     function listenToLocalSongs() {
-      detachLocalSongsListener();
+      if (localSongsRef && localSongsListener) localSongsRef.off('value', localSongsListener);
       localSongsOrderedList = []; remoteLocalSongsMap = {};
       if (!currentRoom) return;
       localSongsRef = db.ref(`rooms/${currentRoom}/localSongs`);
       localSongsListener = localSongsRef.on('value', (snapshot) => {
         const raw = snapshot.val();
         const ordered = []; const nextMap = {};
-        if (raw && typeof raw === 'object') {
+        if (Array.isArray(raw)) {
+          raw.forEach((song, i) => {
+            if (!song?.url) return;
+            const id = (song.id || `local_${i}`).toString();
+            const entry = { id, title: song.title || `Bài hát ${i + 1}`, url: song.url, thumbnail: song.thumbnail || LOCAL_ASSETS_THUMBNAIL };
+            ordered.push(entry); nextMap[id] = entry;
+          });
+        } else if (raw && typeof raw === 'object') {
           Object.keys(raw).forEach((k, idx) => {
-            const entry = raw[k];
-            if (!entry || typeof entry !== 'object') return;
-            const idVal = (entry.id || k).toString().trim();
-            const titleVal = (entry.title || entry.name || k).toString().trim();
-            const pathVal = (entry.path || entry.uri || entry.url || '').toString().trim();
-            const itemObj = { id: idVal, title: titleVal, path: pathVal, order: typeof entry.order === 'number' ? entry.order : idx };
-            ordered.push(itemObj); nextMap[idVal] = itemObj;
+            const song = raw[k];
+            if (!song?.url) return;
+            const id = (song.id || k || `local_${idx}`).toString();
+            const entry = { id, title: song.title || `Bài hát ${idx + 1}`, url: song.url, thumbnail: song.thumbnail || LOCAL_ASSETS_THUMBNAIL };
+            ordered.push(entry); nextMap[id] = entry;
           });
         }
-        ordered.sort((a, b) => a.order - b.order);
         localSongsOrderedList = ordered; remoteLocalSongsMap = nextMap;
-        if (document.getElementById('panel-offline').classList.contains('active')) renderLocalSongs();
+        if (document.getElementById('panel-offline').classList.contains('active')) renderLocalSongsList();
       });
     }
 
