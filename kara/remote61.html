@@ -5638,10 +5638,15 @@
           syncFbSectionButtonsUI();
           await renderFacebook100Feed('', seq);
         }
-      } else if (currentMusicSource === 'soundcloud') {
-        const checkedGenres = getSelectedSoundCloudGenres();
-        if (checkedGenres.length > 0) await loadSoundCloud500Feed(checkedGenres, true, seq);
-      } else {
+            } else if (currentMusicSource === 'soundcloud') {
+        if (document.getElementById('scFavoriteCheckbox')?.checked) {
+          await loadScFavoritesList('');
+        } else {
+          const checkedGenres = getSelectedSoundCloudGenres();
+          await loadSoundCloud500Feed(checkedGenres, true, seq);
+        }
+      }
+ else {
         activeYtFeedMode = 'karaoke';
         syncYtModeButtonsUI();
         await loadInitialSuggestions(seq);
