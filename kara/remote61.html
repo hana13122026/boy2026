@@ -4744,17 +4744,41 @@
     }
 
     function clearRoomCode() {
-      localStorage.removeItem("tvRoomCode");
-      currentRoom = null;
-      const codeInput = document.getElementById("userCodeInput");
-      if (codeInput) codeInput.value = "";
-      syncConnectModalState();
-      detachIptvChannelsListener(); detachOnlineMusicListener(); detachLocalSongsListener();
-      iptvChannelsList = []; onlineMusicList = []; remoteOnlineSongsMap = {}; localSongsOrderedList = []; remoteLocalSongsMap = {};
-      if (currentMusicSource === 'tv') renderIptvChannels('');
-      if (currentMusicSource === 'online_music') renderOnlineMusicList('');
-      showToast("🚪 Đã đăng xuất khỏi phòng TV");
-    }
+  localStorage.removeItem('tvRoomCode');
+  currentRoom = null;
+
+  if (typeof detachLocalSongsListener === 'function') {
+    detachLocalSongsListener();
+  } else if (localSongsRef && localSongsListener) {
+    localSongsRef.off('value', localSongsListener);
+    localSongsRef = null;
+    localSongsListener = null;
+  }
+
+  if (typeof detachIptvChannelsListener === 'function') detachIptvChannelsListener();
+  if (typeof detachOnlineMusicListener === 'function') detachOnlineMusicListener();
+
+  localSongsOrderedList = [];
+  remoteLocalSongsMap = {};
+  iptvChannelsList = [];
+  onlineMusicList = [];
+  remoteOnlineSongsMap = {};
+
+  const codeInput = document.getElementById('userCodeInput');
+  if (codeInput) codeInput.value = '';
+
+  const playlistEl = document.getElementById('playlist');
+  if (playlistEl) playlistEl.innerHTML = '';
+
+  if (typeof currentMusicSource !== 'undefined') {
+    if (currentMusicSource === 'tv' && typeof renderIptvChannels === 'function') renderIptvChannels('');
+    if (currentMusicSource === 'online_music' && typeof renderOnlineMusicList === 'function') renderOnlineMusicList('');
+  }
+
+  if (typeof syncConnectModalState === 'function') syncConnectModalState();
+  if (typeof toggleConnectModal === 'function') toggleConnectModal();
+  if (typeof showToast === 'function') showToast("🚪 Đã đăng xuất khỏi phòng TV");
+}
 
     const savedRoom = localStorage.getItem("tvRoomCode");
     if (savedRoom) {
