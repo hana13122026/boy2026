@@ -4694,19 +4694,41 @@
       }
     }
 
-    function syncConnectModalState() {
+        function syncConnectModalState() {
       const userConnectBox = document.getElementById("userConnectBox");
       const codeInput = document.getElementById("userCodeInput");
+      const connectBtn = document.getElementById("connectBtn");
       const logoutBtn = document.getElementById("logoutBtn");
+
       if (currentRoom) {
         if (userConnectBox) userConnectBox.style.display = "block";
-        if (codeInput) codeInput.value = currentRoom;
+        if (codeInput) {
+          codeInput.value = currentRoom;
+          codeInput.disabled = true;
+        }
+        if (connectBtn) {
+          connectBtn.textContent = `✅ Đã kết nối (${currentRoom})`;
+          connectBtn.disabled = true;
+          connectBtn.style.opacity = "0.85";
+          connectBtn.style.cursor = "default";
+        }
         if (logoutBtn) logoutBtn.style.display = "block";
       } else {
         if (userConnectBox) userConnectBox.style.display = "block";
-        if (codeInput && !codeInput.value) codeInput.value = "";
+        if (codeInput) {
+          codeInput.disabled = false;
+          if (!codeInput.value) codeInput.value = "";
+        }
+        if (connectBtn) {
+          connectBtn.textContent = "✅ Kết nối";
+          connectBtn.disabled = false;
+          connectBtn.style.opacity = "1";
+          connectBtn.style.cursor = "pointer";
+        }
         if (logoutBtn) logoutBtn.style.display = "none";
       }
+    }
+
     }
 
     function connectRoom() {
