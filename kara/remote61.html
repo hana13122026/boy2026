@@ -5464,16 +5464,22 @@
       });
     }
 
-    function renderLocalSongs() {
+    function renderLocalSongsList() {
       const container = document.getElementById('localSongList');
-      if (!currentRoom) { container.innerHTML = "<p style='text-align:center; color:#666;'>⚠️ Vui lòng kết nối mã TV trước!</p>"; return; }
-      if (!localSongsOrderedList.length) { container.innerHTML = "<p style='text-align:center; color:#666;'>Không có bài nhạc offline nào.</p>"; return; }
+      if (!currentRoom) { container.innerHTML = "<p style='text-align:center; color:#666;'>⚠️ Vui lòng kết nối mã TV để xem nhạc offline!</p>"; return; }
+      if (!localSongsOrderedList.length) { container.innerHTML = "<p style='text-align:center; color:#666;'>⏳ Đang tải danh sách nhạc offline từ TV...</p>"; return; }
       container.innerHTML = '';
-      localSongsOrderedList.forEach(item => {
-        const songDiv = document.createElement('div');
-        songDiv.className = 'video-item';
-        songDiv.innerHTML = `<div class="video-info"><div class="video-title">${item.title}</div><div class="action-buttons-row"><button class="btn-action" onclick="addLocalSongToQueue('${item.id}')">Gửi bài</button><button class="btn-action btn-priority" onclick="prioritizeLocalSong('${item.id}')">Ưu tiên</button><button class="btn-action btn-playnow" onclick="playLocalSongNow('${item.id}')">Play Now</button></div></div>`;
-        container.appendChild(songDiv);
+      localSongsOrderedList.forEach((song) => {
+        const itemDiv = document.createElement('div');
+        itemDiv.className = 'video-item';
+        const thumbSrc = getCoverUrlOrDefault(song.thumbnail, LOCAL_ASSETS_THUMBNAIL);
+        const imgEl = document.createElement('img');
+        imgEl.src = thumbSrc;
+        attachCoverFallback(imgEl, LOCAL_ASSETS_THUMBNAIL);
+        const infoDiv = document.createElement('div');
+        infoDiv.className = 'video-info';
+        infoDiv.innerHTML = `<div class="video-title">🎵 ${song.title}</div><div class="action-buttons-row"><button class="btn-action" onclick="addLocalSongToQueue('${song.id}')">Gửi bài</button><button class="btn-action btn-priority" onclick="prioritizeLocalSong('${song.id}')">Ưu tiên</button><button class="btn-action btn-playnow" onclick="playLocalSongNow('${song.id}')">Play Now</button></div>`;
+        itemDiv.appendChild(imgEl); itemDiv.appendChild(infoDiv); container.appendChild(itemDiv);
       });
     }
 
