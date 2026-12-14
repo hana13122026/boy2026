@@ -5494,12 +5494,12 @@
       db.ref(`rooms/${currentRoom}/playlist`).push({ type: 'offline', url: song.url, title: song.title, thumbnail: song.thumbnail || LOCAL_ASSETS_THUMBNAIL, priority: false, prioritySeq: 0, timestamp: Date.now(), status: 'waiting' }).then(() => showToast("✅ Đã thêm bài offline vào hàng đợi"));
     }
 
-    function prioritizeLocalSong(itemId) {
+    function prioritizeLocalSong(songId) {
       if (!currentRoom) return showToast("⚠️ Bạn chưa kết nối!");
-      const item = remoteLocalSongsMap[itemId];
-      if (!item) return;
+      const song = remoteLocalSongsMap[songId];
+      if (!song) return;
       const now = Date.now();
-      db.ref(`rooms/${currentRoom}/playlist`).push({ type: 'local', id: item.id, path: item.path, title: item.title, priority: true, prioritySeq: now, timestamp: now, status: 'waiting' }).then(() => showToast("⭐ Đã ưu tiên lên vị trí số 1"));
+      db.ref(`rooms/${currentRoom}/playlist`).push({ type: 'offline', url: song.url, title: song.title, thumbnail: song.thumbnail || LOCAL_ASSETS_THUMBNAIL, priority: true, prioritySeq: now, timestamp: now, status: 'waiting' }).then(() => showToast("⭐ Đã ưu tiên bài offline lên vị trí số 1"));
     }
 
     function playLocalSongNow(songId) {
