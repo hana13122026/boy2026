@@ -4889,13 +4889,13 @@
         return;
       }
       if (currentMusicSource === 'facebook') { await handleFacebookSearchOrLink(rawQuery, seq); return; }
-      if (currentMusicSource === 'soundcloud') {
-        if (document.getElementById('scFavoriteCheckbox')?.checked) { loadScFavoritesList(rawQuery); return; }
+            if (currentMusicSource === 'soundcloud') {
+        if (document.getElementById('scFavoriteCheckbox')?.checked) { await loadScFavoritesList(rawQuery); return; }
         const checkedGenres = getSelectedSoundCloudGenres();
-        if (checkedGenres.length > 0 && !rawQuery) {
+        if (!rawQuery) {
           await loadSoundCloud500Feed(checkedGenres, true, seq);
         } else {
-          currentSearchQuery = isKaraoke && rawQuery ? `${rawQuery} karaoke` : (rawQuery || (checkedGenres[0] || 'nhac tre'));
+          currentSearchQuery = isKaraoke ? `${rawQuery} karaoke` : rawQuery;
           await searchSoundCloud(currentSearchQuery, true, seq);
         }
         return;
