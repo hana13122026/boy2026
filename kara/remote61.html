@@ -5502,12 +5502,13 @@
       db.ref(`rooms/${currentRoom}/playlist`).push({ type: 'local', id: item.id, path: item.path, title: item.title, priority: true, prioritySeq: now, timestamp: now, status: 'waiting' }).then(() => showToast("⭐ Đã ưu tiên lên vị trí số 1"));
     }
 
-    function playLocalSongNow(itemId) {
+    function playLocalSongNow(songId) {
       if (!currentRoom) return showToast("⚠️ Bạn chưa kết nối!");
-      const item = remoteLocalSongsMap[itemId];
-      if (!item) return;
-      db.ref(`rooms/${currentRoom}/command`).set({ type: 'PLAY_NOW', typeSource: 'local', id: item.id, path: item.path, title: item.title, time: Date.now() }).then(() => showToast("⚡ Lệnh: Phát ngay lập tức!"));
+      const song = remoteLocalSongsMap[songId];
+      if (!song) return;
+      db.ref(`rooms/${currentRoom}/command`).set({ type: 'PLAY_NOW', typeSource: 'offline', url: song.url, title: song.title, thumbnail: song.thumbnail || LOCAL_ASSETS_THUMBNAIL, time: Date.now() }).then(() => showToast("⚡ Lệnh: Phát ngay bài offline!"));
     }
+
 
     ['karaokeCheckbox', 'suggestionCheckbox', 'playlistCheckbox', 'favoriteCheckbox'].forEach(id => {
       const cb = document.getElementById(id);
