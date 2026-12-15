@@ -4321,48 +4321,26 @@
     }
 
     function listenToIptvChannels() {
-  detachIptvChannelsListener();
-  iptvChannelsList = [];
-  selectedIptvCategory = 'ALL';
-
-  if (!currentRoom) {
-    renderIptvCategoryBar([]);
-    return;
-  }
-
-  iptvChannelsRef = db.ref(`rooms/${currentRoom}/iptv_channels`);
-  iptvChannelsListener = iptvChannelsRef.on('value', (snapshot) => {
-    const raw = snapshot.val();
-    const parsed = [];
-    if (raw && typeof raw === 'object') {
-      Object.keys(raw).forEach((k, idx) => {
-        const ch = raw[k];
-        if (!ch || typeof ch !== 'object') return;
-        const streamUrl = (ch.url || ch.streamUrl || ch.link || '').toString().trim();
-        const numberVal = typeof ch.number === 'number'
-          ? ch.number
-          : (parseInt(ch.number, 10) || (idx + 1));
-
-        parsed.push({
-          index: typeof ch.index === 'number' ? ch.index : idx,
-          number: numberVal,
-          name: (ch.name || ch.title || `Kênh ${numberVal}`).toString().trim(),
-          logo: (ch.logo || ch.thumbnail || '').toString().trim(),
-          url: streamUrl,
-          group: (ch.group || ch.category || '').toString().trim(),
-          clearKey: (ch.clearKey || ch.clearkey || '').toString().trim(),
-          date: (ch.date || '').toString().trim()
-        });
+      detachIptvChannelsListener();
+      iptvChannelsList = []; selectedIptvCategory = 'ALL';
+      if (!currentRoom) { renderIptvCategoryBar([]); return; }
+      iptvChannelsRef = db.ref(`rooms/${currentRoom}/iptv_channels`);
+      iptvChannelsListener = iptvChannelsRef.on('value', (snapshot) => {
+        const raw = snapshot.val();
+        const parsed = [];
+        if (raw && typeof raw === 'object') {
+          Object.keys(raw).forEach((k, idx) => {
+            const ch = raw[k];
+            if (!ch || typeof ch !== 'object') return;
+            const numberVal = typeof ch.number === 'number' ? ch.number : (parseInt(ch.number, 10) || (idx + 1));
+            parsed.push({ index: typeof ch.index === 'number' ? ch.index : idx, number: numberVal, name: (ch.name || `Kênh ${numberVal}`).toString().trim(), logo: (ch.logo || '').toString().trim(), url: (ch.url || '').toString().trim(), group: (ch.group || '').toString().trim(), clearKey: (ch.clearKey || '').toString().trim(), date: (ch.date || '').toString().trim() });
+          });
+        }
+        parsed.sort((a, b) => a.number - b.number);
+        iptvChannelsList = parsed;
+        if (currentMusicSource === 'tv') renderIptvChannels(document.getElementById('searchInput').value.trim());
       });
     }
-    parsed.sort((a, b) => a.number - b.number);
-    iptvChannelsList = parsed;
-    if (currentMusicSource === 'tv') {
-      renderIptvChannels(document.getElementById('searchInput')?.value.trim() || '');
-    }
-  });
-}
-
 
     function renderIptvChannels(filterText = '') {
       if (currentMusicSource !== 'tv') return;
