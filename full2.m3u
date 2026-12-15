@@ -185,7 +185,7 @@ https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv4/playlist-pre_1080p.m3u8
 https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv5/playlist-pre_1080p.m3u8
 #EXTINF:-1 tvg-logo="https://ithongtin.com/storage/images/thumbnails/lich-phat-song-vtv5-tay-nam-bo.png" group-title="VTV",VTV5 Tây Nam Bộ
 https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv5tnb/playlist-pre_1080p.m3u8
-#EXTINF:-1 tvg-logo="https://vn.xemtv.net/image/vtv5-taynguyen.png" group-title="VTV",VTV5 Tây Nguyên
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/a/a5/Logo_m%E1%BB%9Bi_2026.webp?utm_source=vi.wikipedia.org&utm_campaign=index&utm_content=original" group-title="VTV",VTV5 Tây Nguyên
 https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv5tn/playlist-pre_1080p.m3u8
 #EXTINF:-1 tvg-logo="https://vn.xemtv.net/image/vtv6hd.png" group-title="VTV",VTV6 HD
 https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv6tt/playlist-pre_1080p.m3u8
