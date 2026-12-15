@@ -4325,13 +4325,12 @@
   iptvChannelsList = [];
   selectedIptvCategory = 'ALL';
 
-  const roomCode = getActiveRoomCode();
-  if (!roomCode) {
+  if (!currentRoom) {
     renderIptvCategoryBar([]);
     return;
   }
 
-  iptvChannelsRef = db.ref(`rooms/${roomCode}/iptv_channels`);
+  iptvChannelsRef = db.ref(`rooms/${currentRoom}/iptv_channels`);
   iptvChannelsListener = iptvChannelsRef.on('value', (snapshot) => {
     const raw = snapshot.val();
     const parsed = [];
@@ -4363,6 +4362,7 @@
     }
   });
 }
+
 
     function renderIptvChannels(filterText = '') {
       if (currentMusicSource !== 'tv') return;
