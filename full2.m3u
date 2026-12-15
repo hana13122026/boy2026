@@ -191,15 +191,15 @@ https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv5tn/playlist-pre_1080p.m3u8
 https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv6tt/playlist-pre_1080p.m3u8
 #EXTINF:-1 tvg-id="vtv6hd" group-title="VTV" tvg-logo="https://r2.epg.io.vn/2026-09-17/8.png", VTV6
 https://vmttv.dpdns.org/tv360/?id=vtv6
-#EXTINF:-1 tvg-logo="https://vn.xemtv.net/image/vtv7.png" group-title="VTV",VTV7
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/6/6a/VTV7_logo_2026.png?utm_source=vi.wikipedia.org&utm_campaign=index&utm_content=original" group-title="VTV",VTV7
 https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv7/playlist-pre_1080p.m3u8
-#EXTINF:-1 tvg-logo="https://vn.xemtv.net/image/vtv8.png" group-title="VTV",VTV8
+#EXTINF:-1 tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTSpfGi-Fl77WS6rBQquFx6RMy2zEC3tygD4cvxCQ88_w&s" group-title="VTV",VTV8
 https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv8/playlist-pre_1080p.m3u8
-#EXTINF:-1 tvg-logo="https://vn.xemtv.net/image/vtv9.png" group-title="VTV",VTV9
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/3/3b/VTV9_logo_2026.png?utm_source=vi.wikipedia.org&utm_campaign=index&utm_content=original" group-title="VTV",VTV9
 https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv9/playlist-pre_1080p.m3u8
 #EXTINF:-1 tvg-id="vtv10hd" group-title="VTV" tvg-logo="https://r2.epg.io.vn/2026-09-17/12.png", VTV10  
 https://dethich.pw/vtv10/index.m3u8
-#EXTINF:-1 tvg-logo="https://vn.xemtv.net/image/vietnamtoday.png" group-title="VTV",Vietnam Today
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/e/e0/Vietnam_Today_Logo.png?utm_source=vi.wikipedia.org&utm_campaign=index&utm_content=original" group-title="VTV",Vietnam Today
 https://dethich.pw/vietnamtoday/index.m3u8
 #EXTINF:-1 tvg-id="VTV Vui vẻ" group-title="VTV" tvg-logo="https://vtvgo-next-assets.vtvdigital.vn/prod/images/channel/20261106/2026110609/117e523a-f7f8-4ebb-b4ec-1c40936affff-LOGO-KENH-Vui-Ve--150x90.png", VTV Vui vẻ
 https://fast-channel-stg.vtvdigital.vn/playout/channels/auto-vui-ve/master.m3u8
