@@ -4357,7 +4357,7 @@
       filtered.forEach(ch => {
         const itemDiv = document.createElement('div');
         itemDiv.className = 'tv-channel-item' + (activePlayingChannelNumber === ch.number ? ' playing' : '');
-        itemDiv.onclick = () => playIptvChannelOnTv(channel);
+        itemDiv.onclick = () => playIptvChannelOnTv(ch);
         const logoBox = document.createElement('div');
         logoBox.className = 'tv-logo-box';
         const resolvedLogo = resolveValidImageUrl(ch.logo);
