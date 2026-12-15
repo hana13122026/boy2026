@@ -4405,19 +4405,14 @@
     }
 
     function playIptvChannel(ch) {
-  const roomCode = getActiveRoomCode();
-  if (!roomCode) {
-    return showToast("⚠️ Bạn chưa kết nối mã phòng TV!");
-  }
+  if (!currentRoom) return showToast("⚠️ Bạn chưa kết nối mã phòng TV!");
   const streamUrl = (ch?.url || '').toString().trim();
-  if (!streamUrl) {
-    return showToast(`⚠️ Kênh "${ch?.name || ''}" không có link phát!`);
-  }
+  if (!streamUrl) return showToast(`⚠️ Kênh "${ch?.name || ''}" không có link phát!`);
 
   activePlayingChannelNumber = ch.number;
   renderIptvChannels(document.getElementById('searchInput')?.value.trim() || '');
 
-  db.ref(`rooms/${roomCode}/command`).set({
+  db.ref(`rooms/${currentRoom}/command`).set({
     type: 'PLAY_TV_CHANNEL',
     index: ch.index ?? 0,
     number: ch.number,
@@ -4429,12 +4424,8 @@
     date: ch.date || '',
     time: Date.now()
   })
-  .then(() => {
-    showToast(`📺 Đang mở kênh ${ch.number}. ${ch.name} trên TV`);
-  })
-  .catch((err) => {
-    showToast(`⚠️ Lỗi gửi lệnh: ${err.message || err}`);
-  });
+  .then(() => showToast(`📺 Đang mở kênh ${ch.number}. ${ch.name} trên TV`))
+  .catch((err) => showToast(`⚠️ Lỗi gửi lệnh: ${err.message || err}`));
 }
 
     function applyMusicSourceUI() {
