@@ -4382,28 +4382,23 @@
       });
     }
 
-    function playIptvChannel(ch) {
-  if (!currentRoom) return showToast("⚠️ Bạn chưa kết nối mã phòng TV!");
-  const streamUrl = (ch?.url || '').toString().trim();
-  if (!streamUrl) return showToast(`⚠️ Kênh "${ch?.name || ''}" không có link phát!`);
-
-  activePlayingChannelNumber = ch.number;
-  renderIptvChannels(document.getElementById('searchInput')?.value.trim() || '');
-
-  db.ref(`rooms/${currentRoom}/command`).set({
-    type: 'PLAY_TV_CHANNEL',
-    index: ch.index ?? 0,
-    number: ch.number,
-    name: ch.name,
-    url: streamUrl,
-    logo: ch.logo || '',
-    group: ch.group || '',
-    clearKey: ch.clearKey || '',
-    date: ch.date || '',
-    time: Date.now()
-  })
-  .then(() => showToast(`📺 Đang mở kênh ${ch.number}. ${ch.name} trên TV`))
-  .catch((err) => showToast(`⚠️ Lỗi gửi lệnh: ${err.message || err}`));
+    function playIptvChannelOnTv(channel) {
+  if (!currentRoom || !channel) return showToast("⚠️ Bạn chưa kết nối TV!");
+  activePlayingChannelNumber = channel.number;
+  db.ref(`rooms/${currentRoom}/iptv_command`).set({
+    action: 'play',
+    index: channel.index,
+    number: channel.number,
+    name: channel.name,
+    logo: channel.logo || '',
+    url: channel.url || '',
+    clearKey: channel.clearKey || '',
+    date: channel.date || '',
+    timestamp: Date.now()
+  }).then(() => {
+    showToast(`📺 Đang phát: ${channel.number}. ${channel.name}`);
+    renderIptvChannels(document.getElementById('searchInput').value.trim());
+  });
 }
 
     function applyMusicSourceUI() {
