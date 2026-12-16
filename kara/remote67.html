@@ -3856,15 +3856,35 @@
     }
 
     // Mọi lệnh điều khiển phát IPTV từ Remote sang Player đều đi qua mã phòng online (currentRoom)
-    function playIptvChannelOnTv(channelNumber) {
-      if (!currentRoom) return showToast("⚠️ Bạn chưa kết nối mã phòng online với TV!");
-      const ch = iptvChannelsList.find(c => Number(c.number) === Number(channelNumber));
-      if (!ch || !ch.url) return showToast("⚠️ Không tìm thấy link kênh IPTV!");
-      activePlayingChannelNumber = ch.number;
-      renderIptvChannels(document.getElementById('searchInput')?.value || '');
-      const payload = { type: 'PLAY_NOW', typeSource: 'iptv', channelNumber: ch.number, channelName: ch.name, title: ch.name, url: ch.url, logo: ch.logo || '', group: ch.group || '', clearKey: ch.clearKey || '', date: ch.date || '', time: Date.now() };
-      db.ref(`rooms/${currentRoom}/command`).set(payload).then(() => showToast(`📺 Đang phát kênh: ${ch.number}. ${ch.name}`));
-    }
+    function playIptvChannelOnTv(channel) {
+  if (!currentRoom || !channel) return showToast("⚠️ Bạn chưa kết nối TV!");
+
+  activePlayingChannelNumber = channel.number;
+
+  const payload = {
+    action: 'play',
+    index: channel.index,
+    number: channel.number,
+    name: channel.name,
+    logo: channel.logo || '',
+    url: channel.url || '',
+    clearKey: channel.clearKey || '',
+    date: channel.date || '',
+    timestamp: Date.now()
+  };
+
+  db.ref(`rooms/${currentRoom}/iptv_command`).set(payload)
+    .then(() => {
+      showToast(`📺 Đang phát: ${channel.number}. ${channel.name}`);
+      const searchEl = document.getElementById('searchInput');
+      const keyword = searchEl ? searchEl.value.trim() : '';
+      renderIptvChannels(keyword);
+    })
+    .catch((err) => {
+      console.error('Lỗi gửi iptv_command:', err);
+      showToast("❌ Không gửi được lệnh phát IPTV!");
+    });
+}
 
     function applyMusicSourceUI() {
       const titleEl = document.getElementById('mainSourceTitle');
