@@ -4690,50 +4690,87 @@
       modal.style.display = (modal.style.display === 'none' || !modal.style.display) ? 'flex' : 'none';
     }
 
-    function selectMusicSource(source) {
-      if (!['youtube', 'soundcloud', 'dailymotion', 'facebook', 'tv', 'online_music', 'zing_mp3'].includes(source)) return;
-      searchRequestSeq++;
-      currentMusicSource = source;
-      localStorage.setItem('selectedMusicSource', source);
-      clearTransientSearchState(source);
-      if (source !== 'tv') { const tvBar = document.getElementById('tvCategoryBar'); if (tvBar) { tvBar.classList.remove('active'); tvBar.innerHTML = ''; } }
-      if (source !== 'facebook') { const fbBar = document.getElementById('dailymotionFavBar'); if (fbBar && source !== 'dailymotion') fbBar.classList.remove('active'); }
-      const modal = document.getElementById('sourceModal');
-      if (modal) modal.style.display = 'none';
-      switchMode('online');
+    async function selectMusicSource(source) {
+      const nextSource = ['soundcloud', 'tv', 'online_music', 'zing_mp3', 'dailymotion', 'facebook'].includes(source) ? source : 'youtube';
+      const seq = ++searchRequestSeq;
+      currentMusicSource = nextSource;
+      localStorage.setItem('selectedMusicSource', currentMusicSource);
+      clearTransientSearchState(currentMusicSource);
       applyMusicSourceUI();
+      toggleSourceModal();
 
-      if (source === 'tv') listenToIptvChannels();
-      else if (source === 'online_music') { listenToOnlineMusic(); renderOnlineMusicList(document.getElementById('searchInput').value.trim()); }
-      else if (source === 'zing_mp3') loadZingTop100(searchRequestSeq);
-      else if (source === 'facebook') {
-        fbWorkerSearchCache = [];
-        fbActiveSection = isFacebookKaraokeMode() ? 'karaoke' : (isFacebookFavoriteChecked() ? 'favorites' : 'music');
-        syncFbSectionButtonsUI();
-        if (fbActiveSection === 'favorites') renderFacebookFavorites(document.getElementById('searchInput').value.trim());
-        else if (fbActiveSection === 'imported') renderFacebookDefaultList(document.getElementById('searchInput').value.trim());
-        else if (fbActiveSection === 'karaoke') renderFacebookKaraokeFeed(document.getElementById('searchInput').value.trim(), searchRequestSeq);
-        else renderFacebook100Feed(document.getElementById('searchInput').value.trim(), searchRequestSeq);
-      } else if (source === 'dailymotion') {
-        const isFavChecked = Boolean(document.getElementById('dmFavoriteCheckbox')?.checked);
-        if (isFavChecked) {
+      const searchEl = document.getElementById('searchInput');
+      if (searchEl) searchEl.value = '';
+
+      if (currentMusicSource === 'tv') {
+        renderIptvChannels('');
+        showToast('📺 Đã chuyển sang Tivi online');
+        return;
+      }
+      if (currentMusicSource === 'online_music') {
+        renderOnlineMusicList('');
+        showToast('🎶 Đã chuyển sang Nhạc online');
+        return;
+      }
+      if (currentMusicSource === 'zing_mp3') {
+        showToast('🎵 Đã chuyển sang MP3 Zing');
+        await loadZingTop100(seq);
+        return;
+      }
+      if (currentMusicSource === 'dailymotion') {
+        showToast('🎬 Đã chuyển sang Dailymotion');
+        if (document.getElementById('dmFavoriteCheckbox')?.checked) {
           dmActiveTab = 'favorites';
-          renderDailymotionFavorites(document.getElementById('searchInput').value.trim());
+          renderDailymotionFavorites('');
+        } else if (dmActiveTab === 'karaoke') {
+          await renderDailymotionKaraokeList('', false);
+        } else if (dmActiveTab === 'genre') {
+          await renderDailymotionByGenre(selectedDmGenre, '');
         } else {
           dmActiveTab = 'music';
-          renderDailymotion123Presets(document.getElementById('searchInput').value.trim(), false);
+          await renderDailymotion123Presets('', false);
         }
-      } else if (source === 'soundcloud') {
-        if (document.getElementById('scFavoriteCheckbox')?.checked) loadScFavoritesList(document.getElementById('searchInput').value.trim());
-        else { currentSearchMode = 'suggestion'; loadSoundCloudSuggestions(searchRequestSeq); }
-      } else if (source === 'youtube') {
-        if (document.getElementById('favoriteCheckbox')?.checked) loadFavoritesList(document.getElementById('searchInput').value.trim());
-        else if (document.getElementById('playlistCheckbox')?.checked) loadYtPlaylistFromFirebase();
-        else if (activeYtFeedMode === 'live') { currentSearchMode = 'livestream_feed'; loadLivestreamSuggestions(true, searchRequestSeq); }
-        else { currentSearchMode = 'suggestion'; loadInitialSuggestions(searchRequestSeq); }
+        return;
       }
-      const labels = { youtube: 'YouTube', soundcloud: 'SoundCloud', dailymotion: 'Dailymotion', facebook: 'Facebook', tv: 'Tivi online', online_music: 'Nhạc online', zing_mp3: 'MP3 Zing' };
-      showToast(`Đã chuyển sang nguồn: ${labels[source] || source}`);
+      if (currentMusicSource === 'facebook') {
+        showToast('📘 Đã chuyển sang Facebook');
+        if (isFacebookFavoriteChecked()) {
+          fbActiveSection = 'favorites';
+          syncFbSectionButtonsUI();
+          renderFacebookFavorites('');
+        } else if (isFacebookImportChecked()) {
+          fbActiveSection = 'imported';
+          syncFbSectionButtonsUI();
+          renderFacebookDefaultList('');
+        } else if (isFacebookKaraokeMode()) {
+          fbActiveSection = 'karaoke';
+          syncFbSectionButtonsUI();
+          await renderFacebookKaraokeFeed('', seq);
+        } else {
+          fbActiveSection = 'music';
+          syncFbSectionButtonsUI();
+          await renderFacebook100Feed('', seq);
+        }
+        return;
+      }
+
+      showToast(currentMusicSource === 'soundcloud' ? '☁️ Đã chuyển sang SoundCloud' : '▶ Đã chuyển sang YouTube');
+      if (currentMusicSource === 'youtube') {
+        ['suggestionCheckbox', 'playlistCheckbox', 'favoriteCheckbox'].forEach(id => {
+          const cb = document.getElementById(id);
+          if (cb) cb.checked = false;
+        });
+        if (activeYtFeedMode === 'live') {
+          selectedYtLiveGenre = 'ALL';
+          await loadLivestreamSuggestions(true, seq);
+        } else {
+          activeYtFeedMode = activeYtFeedMode === 'music' ? 'music' : 'karaoke';
+          syncYtModeButtonsUI();
+          await loadInitialSuggestions(seq);
+        }
+      } else {
+        await newSearch();
+      }
     }
 
     function applyMusicSourceUI() {
