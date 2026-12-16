@@ -5718,5 +5718,24 @@
         else loadInitialSuggestions(reqSeq);
       }
     });
+        let remoteVolume = 0;
+
+    function changeVolume(step) {
+      if (!currentRoom) return showToast("⚠️ Bạn chưa kết nối!");
+
+      remoteVolume = Math.max(0, Math.min(100, remoteVolume + step));
+
+      if (step > 0) {
+        showToast(`🔊 Đang tăng âm lượng ${remoteVolume}%`);
+      } else {
+        showToast(`🔉 Đang giảm âm lượng ${remoteVolume}%`);
+      }
+
+      db.ref(`rooms/${currentRoom}/command`).set({
+        type: step > 0 ? "VOL_UP" : "VOL_DOWN",
+        volume: remoteVolume,
+        time: Date.now()
+      });
+    }
   </script>
 </body></html>
