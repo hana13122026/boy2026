@@ -3844,7 +3844,7 @@
       filtered.forEach((ch) => {
         const isActive = activePlayingChannelNumber !== null && Number(activePlayingChannelNumber) === Number(ch.number);
         const itemDiv = document.createElement('div'); itemDiv.className = 'tv-channel-item' + (isActive ? ' playing' : '');
-        itemDiv.onclick = () => playIptvChannelOnTv(ch.number);
+        itemDiv.onclick = () => playIptvChannelOnTv(ch);
         const logoBox = document.createElement('div'); logoBox.className = 'tv-logo-box';
         if (ch.logo) { const img = document.createElement('img'); img.src = ch.logo; img.alt = ch.name; img.onerror = function () { this.style.display = 'none'; }; logoBox.appendChild(img); }
         const titleWrap = document.createElement('div'); titleWrap.className = 'tv-channel-title-wrap';
