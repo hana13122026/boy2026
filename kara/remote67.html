@@ -3858,10 +3858,8 @@
     // Mọi lệnh điều khiển phát IPTV từ Remote sang Player đều đi qua mã phòng online (currentRoom)
     function playIptvChannelOnTv(channel) {
   if (!currentRoom || !channel) return showToast("⚠️ Bạn chưa kết nối TV!");
-
   activePlayingChannelNumber = channel.number;
-
-  const payload = {
+  db.ref(`rooms/${currentRoom}/iptv_command`).set({
     action: 'play',
     index: channel.index,
     number: channel.number,
@@ -3871,19 +3869,10 @@
     clearKey: channel.clearKey || '',
     date: channel.date || '',
     timestamp: Date.now()
-  };
-
-  db.ref(`rooms/${currentRoom}/iptv_command`).set(payload)
-    .then(() => {
-      showToast(`📺 Đang phát: ${channel.number}. ${channel.name}`);
-      const searchEl = document.getElementById('searchInput');
-      const keyword = searchEl ? searchEl.value.trim() : '';
-      renderIptvChannels(keyword);
-    })
-    .catch((err) => {
-      console.error('Lỗi gửi iptv_command:', err);
-      showToast("❌ Không gửi được lệnh phát IPTV!");
-    });
+  }).then(() => {
+    showToast(`📺 Đang phát: ${channel.number}. ${channel.name}`);
+    renderIptvChannels(document.getElementById('searchInput').value.trim());
+  });
 }
 
     function applyMusicSourceUI() {
