@@ -4147,27 +4147,6 @@
       if (Object.keys(updates).length > 0) { try { await db.ref().update(updates); } catch (e) {} }
     }
 
-    async function addOnlineMusicFromInput() {
-      if (!currentRoom) return showToast("⚠️ Vui lòng kết nối TV trước khi thêm Nhạc online!");
-      const linkEl = document.getElementById('onlineMusicLinkInput');
-      const titleEl = document.getElementById('onlineMusicTitleInput');
-      const catEl = document.getElementById('onlineMusicCategoryInput');
-      const cleanUrl = (linkEl?.value || '').trim();
-      if (!cleanUrl) return showToast("⚠️ Vui lòng nhập link nhạc online!");
-      const rawCat = formatOnlineMusicTitle(catEl?.value || '');
-      const resolvedCategory = (!rawCat || rawCat.toLowerCase() === 'tất cả') ? 'Nhạc trẻ' : rawCat;
-      const nextNum = onlineMusicList.length + 1;
-      const resolvedTitle = stripLeadingTrackNumber((titleEl?.value || '').trim() || extractOnlineMusicTitleFromUrl(cleanUrl) || `Bài nhạc ${nextNum}`);
-      const formattedTitle = `Bài ${nextNum}. ${resolvedTitle}`;
-      const nowMs = Date.now();
-      const itemId = `onl_${nowMs}_${Math.floor(1000 + Math.random() * 9000)}`;
-      const payload = { id: itemId, index: nextNum - 1, number: nextNum, order: nextNum, trackBadge: `Bài ${nextNum}`, title: formattedTitle, name: formattedTitle, rawTitle: resolvedTitle, url: cleanUrl, category: resolvedCategory, group: resolvedCategory, thumbnail: '', type: 'online_music', mediaType: 'audio', addedAt: nowMs };
-      await db.ref(`rooms/${currentRoom}/onlineSongs/${itemId}`).set(payload);
-      if (linkEl) linkEl.value = '';
-      if (titleEl) titleEl.value = '';
-      showToast(`✅ Đã thêm "Bài ${nextNum}. ${resolvedTitle}" vào ${resolvedCategory}`);
-    }
-
     function detachOnlineMusicListener() {
       if (onlineMusicRef && onlineMusicListener) { try { onlineMusicRef.off('value', onlineMusicListener); } catch (e) {} }
       onlineMusicRef = null; onlineMusicListener = null;
