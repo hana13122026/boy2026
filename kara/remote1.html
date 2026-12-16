@@ -4570,7 +4570,7 @@
       filtered.forEach((ch) => {
         const row = document.createElement('div');
         row.className = 'tv-channel-item' + (activePlayingChannelNumber === ch.number ? ' playing' : '');
-        row.onclick = () => playIptvChannel(ch);
+        row.onclick = () => playIptvChannelOnTv(ch);
         const logoBox = document.createElement('div');
         logoBox.className = 'tv-logo-box';
         if (ch.logo) { const img = document.createElement('img'); img.src = ch.logo; img.alt = ch.name; img.onerror = function () { this.style.display = 'none'; }; logoBox.appendChild(img); }
@@ -4584,13 +4584,24 @@
       });
     }
 
-    function playIptvChannel(channel) {
-      if (!channel) return;
-      if (!currentRoom) return showToast("⚠️ Bạn chưa kết nối TV!");
-      activePlayingChannelNumber = channel.number;
-      renderIptvChannels(document.getElementById('searchInput').value.trim());
-      db.ref(`rooms/${currentRoom}/command`).set({ type: 'PLAY_IPTV', typeSource: 'tv', channelNumber: channel.number, title: `${channel.number}. ${channel.name}`, channelName: channel.name, group: channel.group, url: channel.url, time: Date.now() }).then(() => showToast(`📺 Đang phát: ${channel.number}. ${channel.name}`));
-    }
+    function playIptvChannelOnTv(channel) {
+  if (!currentRoom || !channel) return showToast("⚠️ Bạn chưa kết nối TV!");
+  activePlayingChannelNumber = channel.number;
+  db.ref(`rooms/${currentRoom}/iptv_command`).set({
+    action: 'play',
+    index: channel.index,
+    number: channel.number,
+    name: channel.name,
+    logo: channel.logo || '',
+    url: channel.url || '',
+    clearKey: channel.clearKey || '',
+    date: channel.date || '',
+    timestamp: Date.now()
+  }).then(() => {
+    showToast(`📺 Đang phát: ${channel.number}. ${channel.name}`);
+    renderIptvChannels(document.getElementById('searchInput').value.trim());
+  });
+}
 
     function detachLocalSongsListener() {
       if (localSongsRef && localSongsListener) { try { localSongsRef.off('value', localSongsListener); } catch (e) {} }
