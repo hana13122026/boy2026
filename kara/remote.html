@@ -4237,6 +4237,286 @@
       const byCategory = selectedOnlineMusicCategory === 'ALL' ? onlineMusicList : onlineMusicList.filter(it => (it.category || '').trim().toLowerCase() === selectedOnlineMusicCategory.toLowerCase());
       const q = filterText.toLowerCase();
       const filtered = q ? byCategory.filter(it => it.title.toLowerCase().includes(q) || it.category.toLowerCase().includes(q) || String(it.trackBadge || '').toLowerCase().includes(q)) : byCategory;
+    const SHARED_ONLINE_MUSIC_NODE = 'online_music_shared';
+
+    let sharedOnlineSongsMap = {};
+    let roomOnlineSongsMap = {};
+    let sharedOnlineMusicRef = null;
+    let sharedOnlineMusicListener = null;
+
+    function getSharedOnlineMusicRef() {
+      return db.ref(SHARED_ONLINE_MUSIC_NODE);
+    }
+
+    function formatOnlineMusicTitle(raw) {
+      const s = (raw || '').replace(/\s+/g, ' ').trim();
+      return s ? s.charAt(0).toUpperCase() + s.slice(1) : '';
+    }
+
+    function extractOnlineMusicTitleFromUrl(rawUrl) {
+      try {
+        const u = new URL((rawUrl || '').trim());
+        const segments = u.pathname.split('/').filter(Boolean);
+        const lastRaw = segments.length > 0 ? decodeURIComponent(segments[segments.length - 1]) : '';
+        const noExt = lastRaw.replace(/\.(mp3|m4a|aac|flac|wav|ogg|mp4|mkv|m3u8)(\?.*)?$/i, '').replace(/[_-]+/g, ' ').trim();
+        return noExt && !/^\d+$/.test(noExt) ? formatOnlineMusicTitle(noExt) : '';
+      } catch (e) { return ''; }
+    }
+
+    function stripLeadingTrackNumber(rawTitle) {
+      return String(rawTitle || '').replace(/^\s*(?:bài\s*)?\d+\s*[\.\-:–—)]\s*/i, '').trim();
+    }
+
+    function refreshOnlineMusicCategoryDatalist(items) {
+      const datalist = document.getElementById('onlineMusicCategoryDatalist');
+      if (!datalist) return;
+      const defaults = ['Nhạc trẻ', 'Nhạc trữ tình', 'Nhạc quốc tế', 'Hòa tấu không lời', 'Tình khúc phòng trà'];
+      const seen = new Set(defaults.map(d => d.toLowerCase()));
+      const merged = [...defaults];
+      (items || []).forEach(it => {
+        const c = (it.category || '').trim();
+        if (c && !seen.has(c.toLowerCase()) && c.toLowerCase() !== 'tất cả') {
+          seen.add(c.toLowerCase());
+          merged.push(c);
+        }
+      });
+      datalist.innerHTML = merged.map(name => `<option value="${name.replace(/"/g, '&quot;')}"></option>`).join('');
+    }
+
+    function parseOnlineSongsSnapshot(raw, sourceOrigin = 'shared') {
+      const list = [];
+      if (!raw || typeof raw !== 'object') return list;
+      Object.keys(raw).forEach((k, idx) => {
+        const entry = raw[k];
+        if (!entry || typeof entry !== 'object' || !entry.url) return;
+        const idVal = String(entry.id || k).trim();
+        const rawBase = stripLeadingTrackNumber(entry.rawTitle || entry.title || entry.name || `Bài nhạc online ${idx + 1}`);
+        list.push({
+          key: k,
+          id: idVal,
+          _origin: sourceOrigin,
+          rawTitle: rawBase,
+          title: rawBase,
+          url: String(entry.url).trim(),
+          category: String(entry.category || entry.group || 'Nhạc trẻ').trim(),
+          thumbnail: resolveValidImageUrl(entry.thumbnail || entry.artwork || entry.thumb || ''),
+          addedAt: typeof entry.addedAt === 'number' ? entry.addedAt : idx
+        });
+      });
+      return list;
+    }
+
+    function rebuildOnlineMusicCombinedList() {
+      const byId = new Map();
+
+      const sharedList = parseOnlineSongsSnapshot(sharedOnlineSongsMap, 'shared')
+        .sort((a, b) => (a.addedAt || 0) - (b.addedAt || 0));
+      sharedList.forEach((it) => {
+        byId.set(it.id, it);
+      });
+
+      const roomList = parseOnlineSongsSnapshot(roomOnlineSongsMap, 'room')
+        .sort((a, b) => (a.addedAt || 0) - (b.addedAt || 0));
+      roomList.forEach((it) => {
+        if (byId.has(it.id)) {
+          const prev = byId.get(it.id);
+          byId.set(it.id, {
+            ...prev,
+            ...it,
+            key: prev.key,
+            _origin: 'both',
+            _roomKey: it.key
+          });
+        } else {
+          byId.set(it.id, { ...it, _roomKey: it.key });
+        }
+      });
+
+      const merged = Array.from(byId.values()).sort((a, b) => (a.addedAt || 0) - (b.addedAt || 0));
+      const nextMap = {};
+      merged.forEach((it, idx) => {
+        const num = idx + 1;
+        it.number = num;
+        it.trackBadge = `Bài ${num}`;
+        it.title = `Bài ${num}. ${it.rawTitle}`;
+        nextMap[it.id] = it;
+      });
+
+      onlineMusicList = merged;
+      remoteOnlineSongsMap = nextMap;
+      refreshOnlineMusicCategoryDatalist(onlineMusicList);
+      if (currentMusicSource === 'online_music') {
+        renderOnlineMusicList(document.getElementById('searchInput')?.value.trim() || '');
+      }
+    }
+
+    async function syncOnlineMusicNumbersToFirebase(list) {
+      if (!Array.isArray(list)) return;
+      const updates = {};
+      let sharedIdx = 0;
+      list.forEach((item) => {
+        if (item._origin === 'shared' || item._origin === 'both') {
+          const num = ++sharedIdx;
+          const cleanBaseTitle = stripLeadingTrackNumber(item.rawTitle || item.title) || `Bài ${num}`;
+          const formattedTitle = `Bài ${num}. ${cleanBaseTitle}`;
+          if (item.key) {
+            updates[`${SHARED_ONLINE_MUSIC_NODE}/${item.key}/number`] = num;
+            updates[`${SHARED_ONLINE_MUSIC_NODE}/${item.key}/order`] = num;
+            updates[`${SHARED_ONLINE_MUSIC_NODE}/${item.key}/index`] = num - 1;
+            updates[`${SHARED_ONLINE_MUSIC_NODE}/${item.key}/rawTitle`] = cleanBaseTitle;
+            updates[`${SHARED_ONLINE_MUSIC_NODE}/${item.key}/title`] = formattedTitle;
+            updates[`${SHARED_ONLINE_MUSIC_NODE}/${item.key}/trackBadge`] = `Bài ${num}`;
+          }
+        }
+      });
+      if (Object.keys(updates).length > 0) {
+        try { await db.ref().update(updates); } catch (e) {}
+      }
+    }
+
+    async function addOnlineMusicFromInput() {
+      const linkEl = document.getElementById('onlineMusicLinkInput');
+      const titleEl = document.getElementById('onlineMusicTitleInput');
+      const catEl = document.getElementById('onlineMusicCategoryInput');
+      const cleanUrl = (linkEl?.value || '').trim();
+      if (!cleanUrl) return showToast("⚠️ Vui lòng nhập link nhạc online!");
+
+      const rawCat = formatOnlineMusicTitle(catEl?.value || '');
+      const resolvedCategory = (!rawCat || rawCat.toLowerCase() === 'tất cả') ? 'Nhạc trẻ' : rawCat;
+      const nextNum = onlineMusicList.length + 1;
+      const resolvedTitle = stripLeadingTrackNumber((titleEl?.value || '').trim() || extractOnlineMusicTitleFromUrl(cleanUrl) || `Bài nhạc ${nextNum}`);
+      const formattedTitle = `Bài ${nextNum}. ${resolvedTitle}`;
+      const nowMs = Date.now();
+      const itemId = `onl_${nowMs}_${Math.floor(1000 + Math.random() * 9000)}`;
+
+      const payload = {
+        id: itemId,
+        index: nextNum - 1,
+        number: nextNum,
+        order: nextNum,
+        trackBadge: `Bài ${nextNum}`,
+        title: formattedTitle,
+        name: formattedTitle,
+        rawTitle: resolvedTitle,
+        url: cleanUrl,
+        category: resolvedCategory,
+        group: resolvedCategory,
+        thumbnail: '',
+        type: 'online_music',
+        mediaType: 'audio',
+        addedAt: nowMs
+      };
+
+      await getSharedOnlineMusicRef().child(itemId).set(payload);
+      if (linkEl) linkEl.value = '';
+      if (titleEl) titleEl.value = '';
+      showToast(`✅ Đã thêm "Bài ${nextNum}. ${resolvedTitle}" vào nhánh chung (${resolvedCategory})`);
+    }
+
+    function detachOnlineMusicListener() {
+      if (onlineMusicRef && onlineMusicListener) {
+        try { onlineMusicRef.off('value', onlineMusicListener); } catch (e) {}
+      }
+      onlineMusicRef = null;
+      onlineMusicListener = null;
+      roomOnlineSongsMap = {};
+    }
+
+    function ensureSharedOnlineMusicListener() {
+      if (sharedOnlineMusicRef && sharedOnlineMusicListener) return;
+      sharedOnlineMusicRef = getSharedOnlineMusicRef();
+      sharedOnlineMusicListener = sharedOnlineMusicRef.on('value', (snapshot) => {
+        sharedOnlineSongsMap = snapshot.val() || {};
+        rebuildOnlineMusicCombinedList();
+      });
+    }
+
+    function renderOnlineMusicCategoryBar(items) {
+      const bar = document.getElementById('tvCategoryBar');
+      if (!bar) return;
+      if (currentMusicSource !== 'online_music' || !items?.length) {
+        bar.classList.remove('active');
+        bar.innerHTML = '';
+        return;
+      }
+      const seen = new Set();
+      const categories = [];
+      items.forEach(item => {
+        const c = (item.category || '').trim();
+        if (c && !seen.has(c.toLowerCase())) {
+          seen.add(c.toLowerCase());
+          categories.push(c);
+        }
+      });
+      bar.classList.add('active');
+      bar.innerHTML = '';
+
+      const allBtn = document.createElement('button');
+      allBtn.type = 'button';
+      allBtn.className = 'tv-cat-btn' + (selectedOnlineMusicCategory === 'ALL' ? ' active' : '');
+      allBtn.textContent = `TẤT CẢ (${items.length})`;
+      allBtn.onclick = () => {
+        selectedOnlineMusicCategory = 'ALL';
+        renderOnlineMusicList(document.getElementById('searchInput').value.trim());
+      };
+      bar.appendChild(allBtn);
+
+      categories.forEach(catName => {
+        const countInCat = items.filter(it => (it.category || '').trim().toLowerCase() === catName.toLowerCase()).length;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tv-cat-btn' + (selectedOnlineMusicCategory.toLowerCase() === catName.toLowerCase() ? ' active' : '');
+        btn.textContent = `${catName} (${countInCat})`;
+        btn.onclick = () => {
+          selectedOnlineMusicCategory = catName;
+          renderOnlineMusicList(document.getElementById('searchInput').value.trim());
+        };
+        bar.appendChild(btn);
+      });
+    }
+
+    function listenToOnlineMusic() {
+      ensureSharedOnlineMusicListener();
+      if (onlineMusicRef && onlineMusicListener) {
+        try { onlineMusicRef.off('value', onlineMusicListener); } catch (e) {}
+        onlineMusicRef = null;
+        onlineMusicListener = null;
+      }
+      roomOnlineSongsMap = {};
+      selectedOnlineMusicCategory = 'ALL';
+
+      if (!currentRoom) {
+        rebuildOnlineMusicCombinedList();
+        return;
+      }
+
+      onlineMusicRef = db.ref(`rooms/${currentRoom}/onlineSongs`);
+      onlineMusicListener = onlineMusicRef.on('value', (snapshot) => {
+        roomOnlineSongsMap = snapshot.val() || {};
+        rebuildOnlineMusicCombinedList();
+      });
+    }
+
+    function renderOnlineMusicList(filterText = '') {
+      if (currentMusicSource !== 'online_music') return;
+      const container = document.getElementById('searchResults');
+      const loadMoreBtn = document.getElementById('loadMoreBtn');
+      loadMoreBtn.style.display = 'none';
+      renderOnlineMusicCategoryBar(onlineMusicList);
+
+      if (!onlineMusicList.length) {
+        container.innerHTML = "<p style='text-align:center; color:#666;'>Chưa có bài Nhạc online nào.</p>";
+        return;
+      }
+
+      const byCategory = selectedOnlineMusicCategory === 'ALL'
+        ? onlineMusicList
+        : onlineMusicList.filter(it => (it.category || '').trim().toLowerCase() === selectedOnlineMusicCategory.toLowerCase());
+      const q = (filterText || '').toLowerCase();
+      const filtered = q
+        ? byCategory.filter(it => it.title.toLowerCase().includes(q) || it.category.toLowerCase().includes(q) || String(it.trackBadge || '').toLowerCase().includes(q))
+        : byCategory;
+
       container.innerHTML = '';
       filtered.forEach((item) => {
         const globalIndex = onlineMusicList.findIndex(x => x.id === item.id);
@@ -4253,41 +4533,84 @@
         const infoDiv = document.createElement('div');
         infoDiv.className = 'video-info';
         infoDiv.innerHTML = `<div class="video-title"><span class="track-num-badge">💿 ${baiBadgeText}</span>${displayTitle}</div><div class="action-buttons-row"><button class="btn-action" onclick="addOnlineMusicToQueue('${item.id}')">Gửi bài</button><button class="btn-action btn-priority" onclick="prioritizeOnlineMusic('${item.id}')">Ưu tiên</button><button class="btn-action btn-playnow" onclick="playOnlineMusicNow('${item.id}')">Play Now</button><button class="btn-action" style="background-color:#e74c3c;" onclick="removeOnlineMusicSong('${item.id}')">🗑 Xóa</button></div>`;
-        itemDiv.appendChild(imgEl); itemDiv.appendChild(infoDiv); container.appendChild(itemDiv);
+        itemDiv.appendChild(imgEl);
+        itemDiv.appendChild(infoDiv);
+        container.appendChild(itemDiv);
       });
     }
 
     function addOnlineMusicToQueue(itemId) {
-      if (!currentRoom) return showToast("⚠️ Bạn chưa kết nối!");
+      if (!currentRoom) return showToast("⚠️ Bạn chưa kết nối TV!");
       const item = remoteOnlineSongsMap[itemId];
       if (!item?.url) return;
-      db.ref(`rooms/${currentRoom}/playlist`).push({ type: 'online_music', url: item.url, title: item.title, category: item.category, thumbnail: item.thumbnail || '', trackBadge: item.trackBadge || '', priority: false, prioritySeq: 0, timestamp: Date.now(), status: 'waiting' }).then(() => showToast("✅ Đã thêm vào hàng đợi"));
+      db.ref(`rooms/${currentRoom}/playlist`).push({
+        type: 'online_music',
+        url: item.url,
+        title: item.title,
+        category: item.category,
+        thumbnail: item.thumbnail || '',
+        trackBadge: item.trackBadge || '',
+        priority: false,
+        prioritySeq: 0,
+        timestamp: Date.now(),
+        status: 'waiting'
+      }).then(() => showToast("✅ Đã thêm vào hàng đợi"));
     }
 
     function prioritizeOnlineMusic(itemId) {
-      if (!currentRoom) return showToast("⚠️ Bạn chưa kết nối!");
+      if (!currentRoom) return showToast("⚠️ Bạn chưa kết nối TV!");
       const item = remoteOnlineSongsMap[itemId];
       if (!item?.url) return;
       const now = Date.now();
-      db.ref(`rooms/${currentRoom}/playlist`).push({ type: 'online_music', url: item.url, title: item.title, category: item.category, thumbnail: item.thumbnail || '', trackBadge: item.trackBadge || '', priority: true, prioritySeq: now, timestamp: now, status: 'waiting' }).then(() => showToast("⭐ Đã ưu tiên lên vị trí số 1"));
+      db.ref(`rooms/${currentRoom}/playlist`).push({
+        type: 'online_music',
+        url: item.url,
+        title: item.title,
+        category: item.category,
+        thumbnail: item.thumbnail || '',
+        trackBadge: item.trackBadge || '',
+        priority: true,
+        prioritySeq: now,
+        timestamp: now,
+        status: 'waiting'
+      }).then(() => showToast("⭐ Đã ưu tiên lên vị trí số 1"));
     }
 
     function playOnlineMusicNow(itemId) {
-      if (!currentRoom) return showToast("⚠️ Bạn chưa kết nối!");
+      if (!currentRoom) return showToast("⚠️ Bạn chưa kết nối TV!");
       const item = remoteOnlineSongsMap[itemId];
       if (!item?.url) return;
-      db.ref(`rooms/${currentRoom}/command`).set({ type: 'PLAY_NOW', typeSource: 'online_music', url: item.url, title: item.title, category: item.category, thumbnail: item.thumbnail || '', trackBadge: item.trackBadge || '', time: Date.now() }).then(() => showToast("⚡ Lệnh: Phát ngay lập tức!"));
+      db.ref(`rooms/${currentRoom}/command`).set({
+        type: 'PLAY_NOW',
+        typeSource: 'online_music',
+        url: item.url,
+        title: item.title,
+        category: item.category,
+        thumbnail: item.thumbnail || '',
+        trackBadge: item.trackBadge || '',
+        time: Date.now()
+      }).then(() => showToast("⚡ Lệnh: Phát ngay lập tức!"));
     }
 
     async function removeOnlineMusicSong(itemId) {
-      if (!currentRoom) return showToast("⚠️ Bạn chưa kết nối!");
       const item = remoteOnlineSongsMap[itemId];
-      if (!item?.key) return;
+      if (!item) return;
+
+      const ops = [];
+      if (item._origin === 'shared' || item._origin === 'both') {
+        if (item.key) ops.push(getSharedOnlineMusicRef().child(item.key).remove());
+      }
+      if ((item._origin === 'room' || item._origin === 'both') && currentRoom) {
+        const rKey = item._roomKey || item.key;
+        if (rKey) ops.push(db.ref(`rooms/${currentRoom}/onlineSongs/${rKey}`).remove());
+      }
+
+      if (ops.length > 0) await Promise.all(ops);
       const remaining = onlineMusicList.filter(it => it.id !== itemId);
-      await db.ref(`rooms/${currentRoom}/onlineSongs/${item.key}`).remove();
       await syncOnlineMusicNumbersToFirebase(remaining);
-      showToast(`🗑 Đã xóa '${item.title}' và cập nhật số thứ tự`);
+      showToast(`🗑 Đã xóa '${item.title}'`);
     }
+
 
     function detachIptvChannelsListener() {
       if (iptvChannelsRef && iptvChannelsListener) { try { iptvChannelsRef.off('value', iptvChannelsListener); } catch (e) {} }
