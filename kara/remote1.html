@@ -4509,29 +4509,49 @@
       });
     }
 
-    function listenToIptvChannels() {
+        function listenToIptvChannels() {
       detachIptvChannelsListener();
-      if (!currentRoom) { iptvChannelsList = []; selectedIptvCategory = 'ALL'; renderIptvCategoryBar([]); if (currentMusicSource === 'tv') renderIptvChannels(); return; }
-      iptvChannelsRef = db.ref(`rooms/${currentRoom}/iptvChannels`);
+      iptvChannelsList = [];
+      selectedIptvCategory = 'ALL';
+      renderIptvCategoryBar([]);
+
+      if (!currentRoom) {
+        if (currentMusicSource === 'tv') renderIptvChannels();
+        return;
+      }
+
+      iptvChannelsRef = db.ref(`rooms/${currentRoom}/iptv_channels`);
       iptvChannelsListener = iptvChannelsRef.on('value', (snapshot) => {
-        const val = snapshot.val();
+        const raw = snapshot.val();
         const parsed = [];
-        if (val && typeof val === 'object') {
-          Object.keys(val).forEach((k, idx) => {
-            const item = val[k];
-            if (!item || typeof item !== 'object') return;
-            const name = (item.name || item.title || '').toString().trim();
-            const url = (item.url || '').toString().trim();
-            if (!name || !url) return;
-            const num = typeof item.number === 'number' && !isNaN(item.number) ? item.number : idx + 1;
-            parsed.push({ key: k, number: num, name, group: (item.group || 'Kênh TV').toString().trim(), logo: (item.logo || '').toString().trim(), url });
+        if (raw && typeof raw === 'object') {
+          Object.keys(raw).forEach((k, idx) => {
+            const ch = raw[k];
+            if (!ch || typeof ch !== 'object') return;
+            const numberVal = typeof ch.number === 'number' ? ch.number : (parseInt(ch.number, 10) || (idx + 1));
+            parsed.push({
+              index: typeof ch.index === 'number' ? ch.index : idx,
+              number: numberVal,
+              name: (ch.name || `Kênh ${numberVal}`).toString().trim(),
+              logo: (ch.logo || '').toString().trim(),
+              url: (ch.url || '').toString().trim(),
+              group: (ch.group || '').toString().trim(),
+              clearKey: (ch.clearKey || '').toString().trim(),
+              date: (ch.date || '').toString().trim()
+            });
           });
         }
         parsed.sort((a, b) => a.number - b.number);
         iptvChannelsList = parsed;
-        if (selectedIptvCategory !== 'ALL' && !iptvChannelsList.some(c => c.group === selectedIptvCategory)) selectedIptvCategory = 'ALL';
+
+        if (selectedIptvCategory !== 'ALL' && !iptvChannelsList.some(c => c.group === selectedIptvCategory)) {
+          selectedIptvCategory = 'ALL';
+        }
         renderIptvCategoryBar(iptvChannelsList);
-        if (currentMusicSource === 'tv') renderIptvChannels(document.getElementById('searchInput').value.trim());
+
+        if (currentMusicSource === 'tv') {
+          renderIptvChannels((document.getElementById('searchInput')?.value || '').trim());
+        }
       });
     }
 
