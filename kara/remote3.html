@@ -4295,6 +4295,35 @@
       }
     }
 
+    function getSharedOnlineMusicRef() {
+      return db.ref(SHARED_ONLINE_MUSIC_NODE);
+    }
+
+    function parseOnlineSongsSnapshot(raw, sourceOrigin = 'shared') {
+      const list = [];
+      if (!raw || typeof raw !== 'object') return list;
+      Object.keys(raw).forEach((k, idx) => {
+        const entry = raw[k];
+        if (!entry || typeof entry !== 'object' || !entry.url) return;
+        const idVal = String(entry.id || k).trim();
+        const rawBase = stripLeadingTrackNumber(
+          entry.rawTitle || entry.title || entry.name || `Bài nhạc online ${idx + 1}`
+        );
+        list.push({
+          key: k,
+          id: idVal,
+          _origin: sourceOrigin,
+          rawTitle: rawBase,
+          title: rawBase,
+          url: String(entry.url).trim(),
+          category: String(entry.category || entry.group || 'Nhạc trẻ').trim(),
+          thumbnail: resolveValidImageUrl(entry.thumbnail || entry.artwork || entry.thumb || ''),
+          addedAt: typeof entry.addedAt === 'number' ? entry.addedAt : idx
+        });
+      });
+      return list;
+    }
+
     function ensureSharedOnlineMusicListener(forceRender = false) {
       if (sharedOnlineMusicRef && sharedOnlineMusicListener) {
         if (forceRender) {
@@ -4302,9 +4331,9 @@
         }
         return;
       }
-      sharedOnlineMusicRef = db.ref(ONLINE_MUSIC_SHARED_NODE);
+      sharedOnlineMusicRef = getSharedOnlineMusicRef();
       sharedOnlineMusicListener = sharedOnlineMusicRef.on('value', (snapshot) => {
-        sharedOnlineMusicRawMap = snapshot.val() || {};
+        sharedOnlineSongsMap = snapshot.val() || {};
         rebuildOnlineMusicCombinedList();
       });
     }
