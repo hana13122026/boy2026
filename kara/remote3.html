@@ -4251,20 +4251,35 @@
       return out;
     }
 
-    function rebuildOnlineMusicCombinedList() {
-      const mergedMap = new Map();
-      parseOnlineMusicEntries(sharedOnlineMusicRawMap, true).forEach((it) => {
-        mergedMap.set(it.id, it);
-      });
-      parseOnlineMusicEntries(roomOnlineMusicRawMap, false).forEach((it) => {
-        if (!mergedMap.has(it.id)) mergedMap.set(it.id, it);
+        function rebuildOnlineMusicCombinedList() {
+      const byId = new Map();
+
+      const sharedList = parseOnlineSongsSnapshot(sharedOnlineSongsMap, 'shared')
+        .sort((a, b) => (a.addedAt || 0) - (b.addedAt || 0));
+      sharedList.forEach((it) => {
+        byId.set(it.id, it);
       });
 
-      const parsed = Array.from(mergedMap.values());
-      parsed.sort((a, b) => (a.addedAt || 0) - (b.addedAt || 0));
+      const roomList = parseOnlineSongsSnapshot(roomOnlineSongsMap, 'room')
+        .sort((a, b) => (a.addedAt || 0) - (b.addedAt || 0));
+      roomList.forEach((it) => {
+        if (byId.has(it.id)) {
+          const prev = byId.get(it.id);
+          byId.set(it.id, {
+            ...prev,
+            ...it,
+            key: prev.key,
+            _origin: 'both',
+            _roomKey: it.key
+          });
+        } else {
+          byId.set(it.id, { ...it, _roomKey: it.key });
+        }
+      });
 
+      const merged = Array.from(byId.values()).sort((a, b) => (a.addedAt || 0) - (b.addedAt || 0));
       const nextMap = {};
-      parsed.forEach((it, idx) => {
+      merged.forEach((it, idx) => {
         const num = idx + 1;
         it.number = num;
         it.trackBadge = `Bài ${num}`;
@@ -4272,12 +4287,11 @@
         nextMap[it.id] = it;
       });
 
-      onlineMusicList = parsed;
+      onlineMusicList = merged;
       remoteOnlineSongsMap = nextMap;
       refreshOnlineMusicCategoryDatalist(onlineMusicList);
-
       if (currentMusicSource === 'online_music') {
-        renderOnlineMusicList(document.getElementById('searchInput').value.trim());
+        renderOnlineMusicList(document.getElementById('searchInput')?.value.trim() || '');
       }
     }
 
