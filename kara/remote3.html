@@ -4503,19 +4503,27 @@
       }).then(() => showToast("⚡ Lệnh: Phát ngay lập tức!"));
     }
 
-    async function removeOnlineMusicSong(itemId) {
+        async function removeOnlineMusicSong(itemId) {
       const item = remoteOnlineSongsMap[itemId];
       if (!item) return;
-      const remaining = onlineMusicList.filter(it => it.id !== itemId);
-      const remTasks = [];
-      if (item.isShared) {
-        remTasks.push(db.ref(`${ONLINE_MUSIC_SHARED_NODE}/${item.id}`).remove());
-      } else if (currentRoom && item.key) {
-        remTasks.push(db.ref(`rooms/${currentRoom}/onlineSongs/${item.key}`).remove());
+
+      const ops = [];
+      if (item._origin === 'shared' || item._origin === 'both') {
+        if (item.key) ops.push(getSharedOnlineMusicRef().child(item.key).remove());
       }
-      if (remTasks.length > 0) await Promise.all(remTasks);
-      await syncOnlineMusicNumbersToFirebase(remaining);
-      showToast(`🗑 Đã xóa '${item.title}' và cập nhật số thứ tự`);
+      if ((item._origin === 'room' || item._origin === 'both') && currentRoom) {
+        const rKey = item._roomKey || item.key;
+        if (rKey) ops.push(db.ref(`rooms/${currentRoom}/onlineSongs/${rKey}`).remove());
+      }
+
+      try {
+        if (ops.length > 0) await Promise.all(ops);
+        const remaining = onlineMusicList.filter(it => it.id !== itemId);
+        await syncOnlineMusicNumbersToFirebase(remaining);
+        showToast(`🗑 Đã xóa '${item.title}' và cập nhật số thứ tự`);
+      } catch (e) {
+        showToast("⚠️ Lỗi khi xóa bài Nhạc online!");
+      }
     }
 
     function detachIptvChannelsListener() {
