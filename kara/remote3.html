@@ -4339,10 +4339,15 @@
       });
     }
 
-    function listenToOnlineMusic() {
-      detachOnlineMusicListener();
-      roomOnlineMusicRawMap = {};
-      ensureSharedOnlineMusicListener(true);
+        function listenToOnlineMusic() {
+      ensureSharedOnlineMusicListener();
+      if (onlineMusicRef && onlineMusicListener) {
+        try { onlineMusicRef.off('value', onlineMusicListener); } catch (e) {}
+        onlineMusicRef = null;
+        onlineMusicListener = null;
+      }
+      roomOnlineSongsMap = {};
+      selectedOnlineMusicCategory = 'ALL';
 
       if (!currentRoom) {
         rebuildOnlineMusicCombinedList();
@@ -4351,7 +4356,7 @@
 
       onlineMusicRef = db.ref(`rooms/${currentRoom}/onlineSongs`);
       onlineMusicListener = onlineMusicRef.on('value', (snapshot) => {
-        roomOnlineMusicRawMap = snapshot.val() || {};
+        roomOnlineSongsMap = snapshot.val() || {};
         rebuildOnlineMusicCombinedList();
       });
     }
