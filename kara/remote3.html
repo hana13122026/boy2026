@@ -5848,10 +5848,10 @@ function toggleSourceModal() {
       applyMusicSourceUI();
       startFavoritesListener();
       const seq = ++searchRequestSeq;
-
       if (currentMusicSource === 'tv') {
         renderIptvChannels('');
-      } else if (currentMusicSource === 'online_music') {
+            } else if (currentMusicSource === 'online_music') {
+        ensureSharedOnlineMusicListener(true);
         renderOnlineMusicList('');
       } else if (currentMusicSource === 'zing_mp3') {
         await loadZingTop100(seq);
