@@ -3570,6 +3570,11 @@
     let onlineMusicList = [];
     let onlineMusicRef = null;
     let onlineMusicListener = null;
+    const ONLINE_MUSIC_SHARED_NODE = 'online_music_shared';
+    let sharedOnlineMusicRef = null;
+    let sharedOnlineMusicListener = null;
+    let sharedOnlineMusicRawMap = {};
+    let roomOnlineMusicRawMap = {};
     let selectedOnlineMusicCategory = 'ALL';
     let remoteOnlineSongsMap = {};
     let localSongsOrderedList = [];
