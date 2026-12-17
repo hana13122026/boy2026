@@ -4164,7 +4164,7 @@
       }
     }
 
-    async function addOnlineMusicFromInput() {
+        async function addOnlineMusicFromInput() {
       const linkEl = document.getElementById('onlineMusicLinkInput');
       const titleEl = document.getElementById('onlineMusicTitleInput');
       const catEl = document.getElementById('onlineMusicCategoryInput');
@@ -4175,9 +4175,7 @@
       const resolvedCategory = (!rawCat || rawCat.toLowerCase() === 'tất cả') ? 'Nhạc trẻ' : rawCat;
       const nextNum = onlineMusicList.length + 1;
       const resolvedTitle = stripLeadingTrackNumber(
-        (titleEl?.value || '').trim() ||
-        extractOnlineMusicTitleFromUrl(cleanUrl) ||
-        `Bài nhạc ${nextNum}`
+        (titleEl?.value || '').trim() || extractOnlineMusicTitleFromUrl(cleanUrl) || `Bài nhạc ${nextNum}`
       );
       const formattedTitle = `Bài ${nextNum}. ${resolvedTitle}`;
       const nowMs = Date.now();
@@ -4198,14 +4196,17 @@
         thumbnail: '',
         type: 'online_music',
         mediaType: 'audio',
-        shared: true,
         addedAt: nowMs
       };
 
-      await db.ref(`${ONLINE_MUSIC_SHARED_NODE}/${itemId}`).set(payload);
-      if (linkEl) linkEl.value = '';
-      if (titleEl) titleEl.value = '';
-      showToast(`✅ Đã thêm "Bài ${nextNum}. ${resolvedTitle}" vào ${resolvedCategory}`);
+      try {
+        await db.ref(`online_music_shared/${itemId}`).set(payload);
+        if (linkEl) linkEl.value = '';
+        if (titleEl) titleEl.value = '';
+        showToast(`✅ Đã thêm "Bài ${nextNum}. ${resolvedTitle}" (${resolvedCategory})`);
+      } catch (e) {
+        showToast("⚠️ Không thể lưu bài Nhạc online lên Firebase!");
+      }
     }
 
     function detachOnlineMusicListener() {
