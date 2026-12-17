@@ -4904,10 +4904,36 @@
       newSearch();
     }
 
+        let currentRemoteVolume = 0;
+
+    function applyVolumeStep(direction) {
+      if (!currentRoom) return showToast("⚠️ Chưa kết nối TV!");
+
+      if (direction === 'UP') {
+        currentRemoteVolume = Math.min(100, currentRemoteVolume + 10);
+        db.ref(`rooms/${currentRoom}/command`).set({
+          type: 'VOL_UP',
+          volume: currentRemoteVolume,
+          time: Date.now()
+        });
+        showToast(`🔊 Đã tăng âm lượng ${currentRemoteVolume}%`);
+      } else if (direction === 'DOWN') {
+        currentRemoteVolume = Math.max(0, currentRemoteVolume - 10);
+        db.ref(`rooms/${currentRoom}/command`).set({
+          type: 'VOL_DOWN',
+          volume: currentRemoteVolume,
+          time: Date.now()
+        });
+        showToast(`🔉 Đã giảm âm lượng ${currentRemoteVolume}%`);
+      }
+    }
+
     function sendCommand(cmdType) {
       if (!currentRoom) return showToast("⚠️ Chưa kết nối TV!");
+      if (cmdType === 'VOL_UP') return applyVolumeStep('UP');
+      if (cmdType === 'VOL_DOWN') return applyVolumeStep('DOWN');
       db.ref(`rooms/${currentRoom}/command`).set({ type: cmdType, time: Date.now() });
-      const labels = { NEXT: '⏭ Đã chuyển bài tiếp theo', SET_HD: '📺 Đã chỉnh chất lượng 720p (HD)', VOL_DOWN: '🔉 Đã giảm âm lượng', VOL_UP: '🔊 Đã tăng âm lượng' };
+      const labels = { NEXT: '⏭ Đã chuyển bài tiếp theo', SET_HD: '📺 Đã chỉnh chất lượng 720p (HD)' };
       showToast(labels[cmdType] || '✅ Đã gửi lệnh');
     }
 
