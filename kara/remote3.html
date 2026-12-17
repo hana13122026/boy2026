@@ -4280,8 +4280,13 @@
       }
     }
 
-    function ensureSharedOnlineMusicListener() {
-      if (sharedOnlineMusicRef && sharedOnlineMusicListener) return;
+    function ensureSharedOnlineMusicListener(forceRender = false) {
+      if (sharedOnlineMusicRef && sharedOnlineMusicListener) {
+        if (forceRender) {
+          rebuildOnlineMusicCombinedList();
+        }
+        return;
+      }
       sharedOnlineMusicRef = db.ref(ONLINE_MUSIC_SHARED_NODE);
       sharedOnlineMusicListener = sharedOnlineMusicRef.on('value', (snapshot) => {
         sharedOnlineMusicRawMap = snapshot.val() || {};
@@ -4334,11 +4339,15 @@
     }
 
     function listenToOnlineMusic() {
-      ensureSharedOnlineMusicListener();
       detachOnlineMusicListener();
       roomOnlineMusicRawMap = {};
-      rebuildOnlineMusicCombinedList();
-      if (!currentRoom) return;
+      ensureSharedOnlineMusicListener(true);
+
+      if (!currentRoom) {
+        rebuildOnlineMusicCombinedList();
+        return;
+      }
+
       onlineMusicRef = db.ref(`rooms/${currentRoom}/onlineSongs`);
       onlineMusicListener = onlineMusicRef.on('value', (snapshot) => {
         roomOnlineMusicRawMap = snapshot.val() || {};
