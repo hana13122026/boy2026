@@ -3797,30 +3797,42 @@ async function confirmSelectedRoom() {
     }
 
     // ==================== IPTV: LUÔN LƯU CẬP NHẬT TỪ PLAYER VỀ MÃ PHÒNG ONLINE (currentRoom) ====================
-    function startIptvChannelsListener(roomCode) {
-  if (iptvChannelsRef && iptvChannelsListener) {
-    iptvChannelsRef.off('value', iptvChannelsListener);
+    function getLockedIptvRoomCode() {
+  const viewing = typeof viewingOnlineRoom === 'string' ? viewingOnlineRoom.trim() : '';
+  const connected = typeof currentRoom === 'string' ? currentRoom.trim() : '';
+  return viewing || connected;
+}
+
+function startIptvChannelsListener(roomCode) {
+  const targetRoom = String(roomCode || '').trim();
+
+  if (iptvChannelsRef) {
+    try {
+      if (iptvChannelsListener) iptvChannelsRef.off('value', iptvChannelsListener);
+      else iptvChannelsRef.off();
+    } catch (e) {}
     iptvChannelsRef = null;
     iptvChannelsListener = null;
   }
-  if (!roomCode) return;
+  if (!targetRoom) return;
 
-  iptvChannelsRef = db.ref(`rooms/${roomCode}/iptv_channels`);
-  iptvChannelsListener = iptvChannelsRef.on('value', (snapshot) => {
+  const ref = db.ref(`rooms/${targetRoom}/iptv_channels`);
+  const cb = (snapshot) => {
     const parsed = parseIptvSnapshot(snapshot.val());
     connectedRoomIptvCache = parsed;
 
-    const viewingCode = String((typeof viewingOnlineRoom !== 'undefined' && viewingOnlineRoom) || '').trim();
-    if (viewingCode && viewingCode !== roomCode) return;
-
-    const activeListCode = getListSourceRoomCode();
-    if (activeListCode && activeListCode !== roomCode) return;
+    const lockedRoom = getLockedIptvRoomCode();
+    if (lockedRoom && lockedRoom !== targetRoom) return;
 
     iptvChannelsList = parsed;
     if (currentMusicSource === 'tv') {
       renderIptvChannels(document.getElementById('searchInput')?.value || '');
     }
-  });
+  };
+
+  iptvChannelsRef = ref;
+  iptvChannelsListener = cb;
+  ref.on('value', cb);
 }
 
     function renderIptvCategoryBar(channels = []) {
