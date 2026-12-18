@@ -3782,29 +3782,27 @@
 
     // ==================== IPTV: LUÔN LƯU CẬP NHẬT TỪ PLAYER VỀ MÃ PHÒNG ONLINE (currentRoom) ====================
     function startIptvChannelsListener(roomCode) {
-      if (iptvChannelsRef && iptvChannelsListener) {
-        iptvChannelsRef.off('value', iptvChannelsListener);
-        iptvChannelsRef = null;
-        iptvChannelsListener = null;
-      }
-      if (!roomCode) return;
+  if (iptvChannelsRef && iptvChannelsListener) {
+    iptvChannelsRef.off('value', iptvChannelsListener);
+    iptvChannelsRef = null;
+    iptvChannelsListener = null;
+  }
+  if (!roomCode) return;
 
-      // Listener gắn trực tiếp theo mã phòng online (currentRoom) để khi Player cập nhật IPTV,
-      // nó luôn lưu vào mã phòng online này kể cả khi Remote đang đứng ở mã danh sách khác.
-      iptvChannelsRef = db.ref(`rooms/${roomCode}/iptv_channels`);
-      iptvChannelsListener = iptvChannelsRef.on('value', (snapshot) => {
-        const parsed = parseIptvSnapshot(snapshot.val());
-        connectedRoomIptvCache = parsed;
+  iptvChannelsRef = db.ref(`rooms/${roomCode}/iptv_channels`);
+  iptvChannelsListener = iptvChannelsRef.on('value', (snapshot) => {
+    const parsed = parseIptvSnapshot(snapshot.val());
+    connectedRoomIptvCache = parsed;
 
-        const activeListCode = getListSourceRoomCode();
-        if (!activeListCode || activeListCode === roomCode) {
-          iptvChannelsList = parsed;
-          if (currentMusicSource === 'tv') {
-            renderIptvChannels(document.getElementById('searchInput')?.value || '');
-          }
-        }
-      });
+    const activeListCode = getListSourceRoomCode();
+    if (activeListCode && activeListCode !== roomCode) return;
+
+    iptvChannelsList = parsed;
+    if (currentMusicSource === 'tv') {
+      renderIptvChannels(document.getElementById('searchInput')?.value || '');
     }
+  });
+}
 
     function renderIptvCategoryBar(channels = []) {
       const bar = document.getElementById('tvCategoryBar');
