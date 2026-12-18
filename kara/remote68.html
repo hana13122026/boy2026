@@ -1191,7 +1191,8 @@ async function confirmSelectedRoom() {
     const connectedCode = typeof getConnectedOnlineRoomCode === 'function'
       ? String(getConnectedOnlineRoomCode() || '').trim()
       : String(currentRoom || '').trim();
-    if (code === connectedCode) {
+
+    if (connectedCode && code === connectedCode) {
       connectedRoomIptvCache = parsedIptv;
     }
 
@@ -1199,25 +1200,26 @@ async function confirmSelectedRoom() {
       ? String(getListSourceRoomCode() || '').trim()
       : String((typeof viewingOnlineRoom !== 'undefined' && viewingOnlineRoom) || currentRoom || '').trim();
 
-    if (!activeListCode || activeListCode === code) {
-      iptvChannelsList = parsedIptv;
-      selectedIptvCategory = 'ALL';
-      if (parsedMusic && Array.isArray(parsedMusic.list)) {
-        onlineMusicList = parsedMusic.list;
-        remoteOnlineSongsMap = parsedMusic.map || {};
-        if (typeof refreshOnlineMusicCategoryDatalist === 'function') {
-          refreshOnlineMusicCategoryDatalist(parsedMusic.list);
-        }
+    if (activeListCode && activeListCode !== code) return;
+
+    iptvChannelsList = parsedIptv;
+    selectedIptvCategory = 'ALL';
+
+    if (parsedMusic && Array.isArray(parsedMusic.list)) {
+      onlineMusicList = parsedMusic.list;
+      remoteOnlineSongsMap = parsedMusic.map || {};
+      if (typeof refreshOnlineMusicCategoryDatalist === 'function') {
+        refreshOnlineMusicCategoryDatalist(parsedMusic.list);
       }
-      if (typeof redrawCurrentOnlineViewIfNeeded === 'function') {
-        redrawCurrentOnlineViewIfNeeded();
-      } else if (currentMusicSource === 'tv') {
-        renderIptvChannels(document.getElementById('searchInput')?.value || '');
-      }
+    }
+
+    if (typeof redrawCurrentOnlineViewIfNeeded === 'function') {
+      redrawCurrentOnlineViewIfNeeded();
+    } else if (currentMusicSource === 'tv') {
+      renderIptvChannels(document.getElementById('searchInput')?.value || '');
     }
   } catch (e) {}
 }
-
 
     // =================================================================
 
