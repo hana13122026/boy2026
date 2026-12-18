@@ -1183,25 +1183,41 @@ async function confirmSelectedRoom() {
       db.ref(`rooms/${code}/onlineSongs`).once('value')
     ]);
 
-    if (seq !== roomLoadSeq) return;
+    if (typeof roomLoadSeq === 'number' && seq !== roomLoadSeq) return;
 
     const parsedIptv = parseIptvSnapshot(iptvSnap.val());
     const parsedMusic = parseOnlineSongsSnapshot(musicSnap.val());
 
-    if (code === getConnectedOnlineRoomCode()) {
+    const connectedCode = typeof getConnectedOnlineRoomCode === 'function'
+      ? String(getConnectedOnlineRoomCode() || '').trim()
+      : String(currentRoom || '').trim();
+    if (code === connectedCode) {
       connectedRoomIptvCache = parsedIptv;
     }
 
-    if (getListSourceRoomCode() === code) {
+    const activeListCode = typeof getListSourceRoomCode === 'function'
+      ? String(getListSourceRoomCode() || '').trim()
+      : String((typeof viewingOnlineRoom !== 'undefined' && viewingOnlineRoom) || currentRoom || '').trim();
+
+    if (!activeListCode || activeListCode === code) {
       iptvChannelsList = parsedIptv;
       selectedIptvCategory = 'ALL';
-      onlineMusicList = parsedMusic.list;
-      remoteOnlineSongsMap = parsedMusic.map;
-      refreshOnlineMusicCategoryDatalist(parsedMusic.list);
-      redrawCurrentOnlineViewIfNeeded();
+      if (parsedMusic && Array.isArray(parsedMusic.list)) {
+        onlineMusicList = parsedMusic.list;
+        remoteOnlineSongsMap = parsedMusic.map || {};
+        if (typeof refreshOnlineMusicCategoryDatalist === 'function') {
+          refreshOnlineMusicCategoryDatalist(parsedMusic.list);
+        }
+      }
+      if (typeof redrawCurrentOnlineViewIfNeeded === 'function') {
+        redrawCurrentOnlineViewIfNeeded();
+      } else if (currentMusicSource === 'tv') {
+        renderIptvChannels(document.getElementById('searchInput')?.value || '');
+      }
     }
   } catch (e) {}
 }
+
 
     // =================================================================
 
