@@ -812,8 +812,11 @@
     }
 
     function getListSourceRoomCode() {
-      return String(viewingOnlineRoom || getConnectedOnlineRoomCode() || '').trim();
-    }
+  if (typeof viewingOnlineRoom === 'string' && viewingOnlineRoom.trim()) {
+    return viewingOnlineRoom.trim();
+  }
+  return String(currentRoom || '').trim();
+}
 
     function readLocalRoomNotes() {
       try {
