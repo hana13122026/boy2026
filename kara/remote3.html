@@ -4404,11 +4404,11 @@
       });
     }
 
-    function renderOnlineMusicList(filterText = '') {
+        function renderOnlineMusicList(filterText = '') {
       if (currentMusicSource !== 'online_music') return;
       const container = document.getElementById('searchResults');
       const loadMoreBtn = document.getElementById('loadMoreBtn');
-      loadMoreBtn.style.display = 'none';
+      if (loadMoreBtn) loadMoreBtn.style.display = 'none';
       renderOnlineMusicCategoryBar(onlineMusicList);
 
       if (!onlineMusicList.length) {
@@ -4419,7 +4419,7 @@
       const byCategory = selectedOnlineMusicCategory === 'ALL'
         ? onlineMusicList
         : onlineMusicList.filter(it => (it.category || '').trim().toLowerCase() === selectedOnlineMusicCategory.toLowerCase());
-      const q = filterText.toLowerCase();
+      const q = (filterText || '').toLowerCase();
       const filtered = q
         ? byCategory.filter(it =>
             it.title.toLowerCase().includes(q) ||
@@ -4433,8 +4433,7 @@
         const globalIndex = onlineMusicList.findIndex(x => x.id === item.id);
         const baiNum = globalIndex >= 0 ? (globalIndex + 1) : (item.number || 1);
         const baiBadgeText = `Bài ${baiNum}`;
-        const cleanTitle = stripLeadingTrackNumber(item.rawTitle || item.title) || baiBadgeText;
-        const displayTitle = `${baiBadgeText}. ${cleanTitle}`;
+        const displayTitle = stripLeadingTrackNumber(item.rawTitle || item.title) || baiBadgeText;
         const coverSrc = getCoverUrlOrDefault(item.thumbnail, DEFAULT_COVER_LOCAL);
         const itemDiv = document.createElement('div');
         itemDiv.className = 'video-item';
