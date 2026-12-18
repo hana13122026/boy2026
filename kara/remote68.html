@@ -1080,25 +1080,33 @@
     }
 
     // Chỉ load danh sách từ mã phòng đã chọn ra để dùng; KHÔNG đổi mã phòng online đang kết nối với Player
-    async function confirmSelectedRoom() {
-      const selectEl = document.getElementById('firebaseRoomSelect');
-      const code = String(selectEl ? selectEl.value : '').trim();
-      if (!code) return showToast('⚠️ Vui lòng chọn mã phòng từ danh sách!');
+    
+async function confirmSelectedRoom() {
+  const selectEl = document.getElementById('firebaseRoomSelect');
+  const code = String(selectEl ? selectEl.value : '').trim();
+  if (!code) return showToast('⚠️ Vui lòng chọn mã phòng từ danh sách!');
 
-      viewingOnlineRoom = code;
-      refreshSelectRoomButton();
-      closeSavedRoomModal();
+  roomLoadSeq = (typeof roomLoadSeq === 'number' ? roomLoadSeq : 0) + 1;
+  const seq = roomLoadSeq;
 
-      if (code === getConnectedOnlineRoomCode() && Array.isArray(connectedRoomIptvCache)) {
-        iptvChannelsList = connectedRoomIptvCache;
-      }
+  iptvChannelsList = [];
+  selectedIptvCategory = 'ALL';
+  activePlayingChannelNumber = null;
+  if (currentMusicSource === 'tv') {
+    const container = document.getElementById('searchResults');
+    if (container) container.innerHTML = 'Đang tải danh sách kênh...';
+  }
 
-      await loadOnlineListsForRoom(code);
-      if (document.getElementById('panel-offline').classList.contains('active')) {
-        loadLocalSongs();
-      }
-      showToast(`📂 Đã tải danh sách từ mã phòng ${code}`);
-    }
+  viewingOnlineRoom = code;
+  refreshSelectRoomButton();
+  closeSavedRoomModal();
+
+  await loadOnlineListsForRoom(code, seq);
+  if (document.getElementById('panel-offline').classList.contains('active')) {
+    loadLocalSongs();
+  }
+  showToast(`📂 Đã tải danh sách từ mã phòng ${code}`);
+}
 
     function parseIptvSnapshot(rawVal) {
       if (!rawVal) return [];
