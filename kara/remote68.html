@@ -1171,30 +1171,35 @@ async function confirmSelectedRoom() {
       else if (currentMusicSource === 'online_music') renderOnlineMusicList(q);
     }
 
-    async function loadOnlineListsForRoom(roomCode) {
-      const code = String(roomCode || '').trim();
-      if (!code || !db) return;
-      try {
-        const [iptvSnap, musicSnap] = await Promise.all([
-          db.ref(`rooms/${code}/iptv_channels`).once('value'),
-          db.ref(`rooms/${code}/onlineSongs`).once('value')
-        ]);
+    async function loadOnlineListsForRoom(roomCode, seq = roomLoadSeq) {
+  const code = String(roomCode || '').trim();
+  if (!code || !db) return;
+  try {
+    const [iptvSnap, musicSnap] = await Promise.all([
+      db.ref(`rooms/${code}/iptv_channels`).once('value'),
+      db.ref(`rooms/${code}/onlineSongs`).once('value')
+    ]);
 
-        const parsedIptv = parseIptvSnapshot(iptvSnap.val());
-        const parsedMusic = parseOnlineSongsSnapshot(musicSnap.val());
+    if (seq !== roomLoadSeq) return;
 
-        iptvChannelsList = parsedIptv;
-        onlineMusicList = parsedMusic.list;
-        remoteOnlineSongsMap = parsedMusic.map;
-        refreshOnlineMusicCategoryDatalist(parsedMusic.list);
+    const parsedIptv = parseIptvSnapshot(iptvSnap.val());
+    const parsedMusic = parseOnlineSongsSnapshot(musicSnap.val());
 
-        if (code === getConnectedOnlineRoomCode()) {
-          connectedRoomIptvCache = parsedIptv;
-        }
-
-        redrawCurrentOnlineViewIfNeeded();
-      } catch (e) {}
+    if (code === getConnectedOnlineRoomCode()) {
+      connectedRoomIptvCache = parsedIptv;
     }
+
+    if (getListSourceRoomCode() === code) {
+      iptvChannelsList = parsedIptv;
+      selectedIptvCategory = 'ALL';
+      onlineMusicList = parsedMusic.list;
+      remoteOnlineSongsMap = parsedMusic.map;
+      refreshOnlineMusicCategoryDatalist(parsedMusic.list);
+      redrawCurrentOnlineViewIfNeeded();
+    }
+  } catch (e) {}
+}
+
     // =================================================================
 
     function clearTransientSearchState(targetSource = currentMusicSource) {
