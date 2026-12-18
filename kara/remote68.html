@@ -3869,20 +3869,34 @@ async function confirmSelectedRoom() {
     // Mọi lệnh điều khiển phát IPTV từ Remote sang Player đều đi qua mã phòng online (currentRoom)
     function playIptvChannelOnTv(channel) {
   if (!currentRoom || !channel) return showToast("⚠️ Bạn chưa kết nối TV!");
+  const prevChannel = activePlayingChannelNumber;
   activePlayingChannelNumber = channel.number;
+  if (currentMusicSource === 'tv') {
+    renderIptvChannels(document.getElementById('searchInput')?.value || '');
+  }
+
+  const now = Date.now();
   db.ref(`rooms/${currentRoom}/iptv_command`).set({
     action: 'play',
+    source: 'iptv',
+    requestId: `iptv_${now}_${channel.number}`,
     index: channel.index,
     number: channel.number,
     name: channel.name,
+    group: channel.group || '',
     logo: channel.logo || '',
     url: channel.url || '',
     clearKey: channel.clearKey || '',
     date: channel.date || '',
-    timestamp: Date.now()
+    timestamp: now
   }).then(() => {
     showToast(`📺 Đang phát: ${channel.number}. ${channel.name}`);
-    renderIptvChannels(document.getElementById('searchInput').value.trim());
+  }).catch(() => {
+    activePlayingChannelNumber = prevChannel;
+    if (currentMusicSource === 'tv') {
+      renderIptvChannels(document.getElementById('searchInput')?.value || '');
+    }
+    showToast("⚠️ Gửi lệnh IPTV thất bại!");
   });
 }
 
