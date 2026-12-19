@@ -2,6 +2,8 @@
 #EXTINF:-1 tvg-logo="https://i.ytimg.com/vi/BU6MW4VzT7U/hqdefault.jpg" group-title="Giọng ca để đời",Giọng ca để đời
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36
 http://dvrfl05.bozztv.com/vch_vchannel5/tracks-v1a1/mono.m3u8
+#EXTINF:-1 group-title="LIVE EVENTS 🔴" tvg-logo="https://phimimg.com/uploads/movies/20261218/frankenstein-poster.webp", Frankenstein
+https://s6.kkphimplayer6.com/20251230/z5rXOPXP/index.m3u8
 #EXTINF:-1 group-title="LIVE EVENTS 🔴" tvg-logo="https://phimimg.com/uploads/movies/20261218/ke-dam-len-danh-thuc-nguoi-chet-thumb.webp", Kẻ Đâm Lén: đánh thức người chết
 https://s6.kkphimplayer6.com/20251230/z5rXOPXP/index.m3u8
 #EXTINF:-1 group-title="LIVE EVENTS 🔴" tvg-logo="https://daknong.1cdn.vn/2025/02/06/den-am-hon-review-phim-va-lich-chieu-tai-viet-nam.jpg", Đại Hồng Thủy
