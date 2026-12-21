@@ -264,9 +264,9 @@ https://dethich.pw/thvl3/index.m3u8
 https://dethich.pw/thvl4/index.m3u8
 #EXTINF:-1 tvg-logo="https://freem3u.xyz/static/images/diaphuong/vinhlong5.png" group-title="THVL",THVL5 HD
 https://dethich.pw/thvl5/index.m3u8
-#EXTINF:-1 tvg-logo="https://vn.xemtv.net/image/hanoi1.png" group-title="XemTV",Hà Nội 1
+#EXTINF:-1 tvg-logo="https://vtvgo-assets.vtvdigital.vn/assets/images/v2/channel/20250630/2025063000/vQjVbIkOHP-0fd5b632-f8e4-4826-89ed-e616fc718ac6.webp" group-title="XemTV",Hà Nội 1
 https://liveh34.vtvprime.vn/hls/HANOI1TV/index.m3u8
-#EXTINF:-1 tvg-logo="https://vn.xemtv.net/image/hanoi2.png" group-title="XemTV",Hà Nội 2
+#EXTINF:-1 tvg-logo="https://vtvgo-assets.vtvdigital.vn/assets/images/v2/channel/20250630/2025063000/G59NDlU7JQ-803c5edc-7e99-4633-9904-e71b26463575.webp" group-title="XemTV",Hà Nội 2
 https://liveh34.vtvprime.vn/hls/HANOI2/index.m3u8
 #EXTINF:-1 tvg-logo="https://vn.xemtv.net/image/qngtv.png" group-title="XemTV",QNgTV
 https://live.fptplay53.net/epzsd1/quangngai_hls.smil/chunklist.m3u8
