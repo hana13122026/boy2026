@@ -318,10 +318,10 @@ https://live-hq.evgcdn.net/live/285a27750861b964c27af22091662a74f2f/chunklist.m3
 https://live.mediatech.vn/live/285b59a111d76974225a8e3004bfc31a509/chunklist.m3u8
 #EXTINF:-1 tvg-logo="https://vtvgo-assets.vtvdigital.vn/assets/images/v2/channel/20250708/2025070814/PmFxeTP8wZ-DNRT2-THUMBNAIL-KENHVTVgo-500x281.webp" group-title="XemTV",DNRT2
 https://live.mediatech.vn/live/2859145290d0d7947ef88b6240123b62474/chunklist.m3u8
-#EXTINF:-1 tvg-logo="https://vn.xemtv.net/image/dongnai1.png" group-title="XemTV",DN1
-https://live.fptplay53.net/epzsd1/dongnai1_hls.smil/chunklist.m3u8
-#EXTINF:-1 tvg-logo="https://vn.xemtv.net/image/dongnai2.png" group-title="XemTV",DN2
-https://live.fptplay53.net/epzsd1/dongnai2_hls.smil/chunklist.m3u8
+#EXTINF:-1 tvg-logo="https://vtvgo-assets.vtvdigital.vn/assets/images/v2/channel/20250805/2025080516/CNUBvVy56R-DONGNAI1-THUMBNAIL-KENHVTVgo-500x281.webp" group-title="XemTV",Đồng Nai 1
+https://stream.thingnet.vn/live/smil:DNTV1.smil/chunklist.m3u8
+#EXTINF:-1 tvg-logo="https://vtvgo-assets.vtvdigital.vn/assets/images/v2/channel/20250805/2025080516/RgEOYY7utX-DONGNAI2-THUMBNAIL-KENHVTVgo-500x281.webp" group-title="XemTV",Đồng Nai 2
+https://ott3.nethubtv.vn/live/dongnai2tv/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://vn.xemtv.net/image/dienbien.png" group-title="XemTV",ĐTV
 https://truyenhinh.vnptvas.vn/live.m3u8?c=vstv362&q=high&pkg=pkg11.hni
 #EXTINF:-1 tvg-logo="https://vn.xemtv.net/image/gtv.png" group-title="XemTV",GTV
