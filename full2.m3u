@@ -332,9 +332,9 @@ https://live.fptplay53.net/fnxsd1/hanam_hls.smil/chunklist.m3u8
 https://truyenhinh.vnptvas.vn/live.m3u8?c=vstv365&q=high&type=tv&token=LX-ibJYRUq9pflRtYAxfYQ&time=1586395820&gcId=1532&userId=&deviceId=&deviceType=&location=NA&requestTime=1586309420781&pkg=pkg11.hni
 #EXTINF:-1 tvg-logo="https://vn.xemtv.net/image/bhttv.png" group-title="XemTV",BHTTV
 https://wse.hatinhtv.net/live/httv1/chunklist_w1547680104.m3u8
-#EXTINF:-1 tvg-logo="https://vn.xemtv.net/image/haiphong.png" group-title="XemTV",THP
+#EXTINF:-1 tvg-logo="https://vtvgo-assets.vtvdigital.vn/assets/images/v2/channel/20250629/2025062921/cFSPDy430i-02-THUMB-HAIPHONG.webp" group-title="XemTV",Hải Phòng THP
 https://live.mediatech.vn/live/285a4c99665fdf84e94956c66bc7dc7eb5d/chunklist.m3u8
-#EXTINF:-1 tvg-logo="https://vn.xemtv.net/image/thpplus.png" group-title="XemTV",THP+
+#EXTINF:-1 tvg-logo="https://vtvgo-assets.vtvdigital.vn/assets/images/v2/channel/20250710/2025071010/3M7pQcaLGE-HAIDUONG-THUMBNAIL-KENHVTVgo-500x281.webp" group-title="XemTV",Hải Phòng THP3
 https://live.mediatech.vn/live/28548ca35823d41426d8b3da7ed82bdab13/chunklist.m3u8
 #EXTINF:-1 tvg-logo="https://vn.xemtv.net/image/dongthap.png" group-title="XemTV",THĐT1
 https://live.fptplay53.net/epzsd1/dongthap_hls.smil/chunklist.m3u8
