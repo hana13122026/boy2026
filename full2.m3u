@@ -308,11 +308,11 @@ https://stream.thingnet.vn/live/smil:CRTV.smil/playlist.m3u8
 https://cdn.drt.vn/live/285a27750861b964c27af22091662a74f2f/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://vn.xemtv.net/image/daknong.png" group-title="XemTV",PTD
 https://cloudstreamthdn.tek4tv.vn/live/smil:daknong.smil/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://vn.xemtv.net/image/ltv1.png" group-title="XemTV",LTV1
-https://live.fptplay53.net/epzsd1/lamdong_hls.smil/chunklist.m3u8
-#EXTINF:-1 tvg-logo="https://vn.xemtv.net/image/ltv2.png" group-title="XemTV",LTV2
-https://live.fptplay53.net/epzsd1/lamdong01_hls.smil/chunklist.m3u8
-#EXTINF:-1 tvg-logo="https://vn.xemtv.net/image/ltv3.png" group-title="XemTV",LTV3
+#EXTINF:-1 tvg-logo="https://vn.xemtv.net/image/ltv1.png" group-title="XemTV",Lâm Đồng 1
+https://liveh12.vtvprime.vn/hls/LTV1/index.m3u8
+#EXTINF:-1 tvg-logo="https://vn.xemtv.net/image/ltv2.png" group-title="XemTV",Lâm Đồng 2
+https://liveh34.vtvprime.vn/hls/LAMDONG/index.m3u8
+#EXTINF:-1 tvg-logo="https://vn.xemtv.net/image/ltv3.png" group-title="XemTV",Đắc Nông
 https://cloudstreamthdn.tek4tv.vn/live/smil:daknong.smil/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://vn.xemtv.net/image/dnrt1.png" group-title="XemTV",DNRT1
 https://live.mediatech.vn/live/285b59a111d76974225a8e3004bfc31a509/chunklist.m3u8
