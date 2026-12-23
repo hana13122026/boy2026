@@ -5261,7 +5261,7 @@ function toggleSourceModal() {
       };
     }
 
-        async function fetchSearchResults(isNewSearch = false, reqSeq = searchRequestSeq) {
+            async function fetchSearchResults(isNewSearch = false, reqSeq = searchRequestSeq) {
       if (currentMusicSource !== 'youtube' || reqSeq !== searchRequestSeq) return;
       const container = document.getElementById('searchResults');
       const loadMoreBtn = document.getElementById('loadMoreBtn');
@@ -5269,27 +5269,37 @@ function toggleSourceModal() {
       ytKeywordSearchState.isFetching = true;
 
       try {
-        const qBase = ytKeywordSearchState.rawQuery;
-        const karFlag = ytKeywordSearchState.isKaraoke ? '1' : '0';
+        const qBase = (ytKeywordSearchState.rawQuery || document.getElementById('searchInput')?.value || '').trim();
+        const isKar = Boolean(ytKeywordSearchState.isKaraoke || document.getElementById('karaokeCheckbox')?.checked);
+        const karFlag = isKar ? '1' : '0';
+        if (!qBase) {
+          if (container) container.innerHTML = '⚠️ Nhập từ khóa để tìm.';
+          return;
+        }
 
         if (isNewSearch) {
-          resetYtSearchPaging();
+          ytApiPageToken = '';
+          ytApiHasMore = false;
+          ytFreeDoneForQuery = false;
           ytKeywordSearchState.rawQuery = qBase;
-          ytKeywordSearchState.isKaraoke = karFlag === '1';
-          ytKeywordSearchState.isFetching = true;
-
-          const freeUrl = `${YT_WORKER_URL}/?q=${encodeURIComponent(qBase)}&mode=free&karaoke=${karFlag}&limit=19&_t=${Date.now()}`;
-          const res = await fetch(freeUrl, { cache: 'no-store' });
-          const data = await res.json();
-          if (currentMusicSource !== 'youtube' || reqSeq !== searchRequestSeq) return;
-
-          const freeItems = extractRawArrayFromPayload(data).slice(0, 19);
-          container.innerHTML = '';
-          container._renderedYtIds = new Set();
+          ytKeywordSearchState.isKaraoke = isKar;
+          ytKeywordSearchState.page = 1;
           ytKeywordSearchState.items = [];
           ytKeywordSearchState.seenIds = new Set();
 
-          freeItems.forEach((raw) => {
+          let res = await fetch(`${YT_WORKER_URL}/?q=${encodeURIComponent(qBase)}&mode=free&karaoke=${karFlag}&limit=19&_t=${Date.now()}`, { cache: 'no-store' });
+          let data = await res.json().catch(() => null);
+          let rawItems = extractRawArrayFromPayload(data);
+          if (!res.ok || !rawItems.length) {
+            res = await fetch(`${YT_WORKER_URL}/?q=${encodeURIComponent(qBase)}&karaoke=${karFlag}&limit=19&page=1&_t=${Date.now()}`, { cache: 'no-store' });
+            data = await res.json().catch(() => ({}));
+            rawItems = extractRawArrayFromPayload(data);
+          }
+          if (currentMusicSource !== 'youtube' || reqSeq !== searchRequestSeq) return;
+
+          container.innerHTML = '';
+          container._renderedYtIds = new Set();
+          rawItems.slice(0, 19).forEach((raw) => {
             const norm = normalizeWorkerYtItem(raw, false);
             if (!norm || !norm.videoId) return;
             const k = norm.videoId.toLowerCase();
@@ -5301,28 +5311,31 @@ function toggleSourceModal() {
 
           renderSearchResults(ytKeywordSearchState.items, false);
           ytFreeDoneForQuery = true;
-          ytApiPageToken = '';
+          ytApiPageToken = (typeof data?.nextPageToken === 'string') ? data.nextPageToken.trim() : '';
           ytApiHasMore = true;
 
           if (loadMoreBtn) {
             loadMoreBtn.style.display = ytKeywordSearchState.items.length > 0 ? 'block' : 'none';
             loadMoreBtn.textContent = `HIỆN THÊM (${ytKeywordSearchState.items.length} bài · API trang 1)`;
           }
-          return;
-        }
-
-        if (ytFreeDoneForQuery && !ytApiPageToken && ytKeywordSearchState.page === 1 && !ytApiHasMore) {
-          if (loadMoreBtn) loadMoreBtn.style.display = 'none';
+          if (!ytKeywordSearchState.items.length) {
+            container.innerHTML = `<p style='text-align:center;color:#666;'>Không có kết quả cho "${qBase}".</p>`;
+          }
           return;
         }
 
         const tokenParam = ytApiPageToken ? `&pageToken=${encodeURIComponent(ytApiPageToken)}` : '';
-        const apiUrl = `${YT_WORKER_URL}/?q=${encodeURIComponent(qBase)}&mode=api&karaoke=${karFlag}&limit=50${tokenParam}&_t=${Date.now()}`;
-        const res = await fetch(apiUrl, { cache: 'no-store' });
-        const data = await res.json();
+        const nextPage = (ytKeywordSearchState.page || 1) + 1;
+        let res = await fetch(`${YT_WORKER_URL}/?q=${encodeURIComponent(qBase)}&mode=api&karaoke=${karFlag}&limit=50${tokenParam}&_t=${Date.now()}`, { cache: 'no-store' });
+        let data = await res.json().catch(() => null);
+        let apiItems = extractRawArrayFromPayload(data);
+        if (!res.ok || !apiItems.length) {
+          res = await fetch(`${YT_WORKER_URL}/?q=${encodeURIComponent(qBase)}&karaoke=${karFlag}&limit=50&page=${nextPage}&_t=${Date.now()}`, { cache: 'no-store' });
+          data = await res.json().catch(() => ({}));
+          apiItems = extractRawArrayFromPayload(data);
+        }
         if (currentMusicSource !== 'youtube' || reqSeq !== searchRequestSeq) return;
 
-        const apiItems = extractRawArrayFromPayload(data);
         const newBatch = [];
         apiItems.forEach((raw) => {
           const norm = normalizeWorkerYtItem(raw, false);
@@ -5336,28 +5349,28 @@ function toggleSourceModal() {
         });
 
         renderSearchResults(newBatch, true);
-
-        ytApiPageToken = (data && typeof data.nextPageToken === 'string') ? data.nextPageToken.trim() : '';
-        ytApiHasMore = Boolean(ytApiPageToken) || (data && data.hasMore === true && newBatch.length > 0);
-        ytKeywordSearchState.page += 1;
+        ytApiPageToken = (typeof data?.nextPageToken === 'string') ? data.nextPageToken.trim() : '';
+        ytKeywordSearchState.page = nextPage;
+        ytApiHasMore = Boolean(ytApiPageToken) || newBatch.length > 0;
 
         if (loadMoreBtn) {
-          if (ytApiHasMore && ytApiPageToken) {
+          if (newBatch.length > 0 || ytApiPageToken) {
             loadMoreBtn.style.display = 'block';
-            loadMoreBtn.textContent = `HIỆN THÊM (${ytKeywordSearchState.items.length} bài · Trang ${ytKeywordSearchState.page})`;
+            loadMoreBtn.textContent = `HIỆN THÊM (${ytKeywordSearchState.items.length} bài · Trang ${nextPage})`;
           } else {
             loadMoreBtn.style.display = 'none';
             loadMoreBtn.textContent = 'HIỆN THÊM';
-            showToast('Đã hết kết quả tìm kiếm từ YouTube API');
+            showToast('Đã hết kết quả YouTube');
           }
         }
       } catch (e) {
-        if (isNewSearch) container.innerHTML = '⚠️ Lỗi tìm kiếm.';
-        else showToast('⚠️ Lỗi tải thêm từ YouTube API.');
+        if (isNewSearch && container) container.innerHTML = `⚠️ Lỗi tìm kiếm: ${e?.message || e}`;
+        else showToast('⚠️ Lỗi tải thêm');
       } finally {
         ytKeywordSearchState.isFetching = false;
       }
     }
+
 
     function filterSuggestions(query) {
       if (currentMusicSource !== 'youtube') return;
