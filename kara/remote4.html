@@ -5200,6 +5200,7 @@ function toggleSourceModal() {
       if (!rawQuery) { await loadInitialSuggestions(seq); return; }
 
       currentSearchMode = 'search';
+      resetYtSearchPaging();
       ytKeywordSearchState = {
         rawQuery,
         isKaraoke,
@@ -5212,7 +5213,7 @@ function toggleSourceModal() {
         visibleCount: 0
       };
       currentSearchQuery = isKaraoke ? `${rawQuery} karaoke` : rawQuery;
-      nextPageToken = null;
+      
       document.getElementById('searchResults').innerHTML = 'Đang tìm kiếm...';
       document.getElementById('loadMoreBtn').style.display = 'none';
       await fetchSearchResults(true, seq);
