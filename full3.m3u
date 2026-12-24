@@ -446,7 +446,7 @@ https://freem3u.xyz/api/live/play.m3u8?vid=186
 #EXTINF:-1 tvg-logo="https://vietanhtv.id.vn/logo/onmusic.png" group-title="VTVcab",VTVCab On Music 
 https://freem3u.xyz/api/live/play.m3u8?vid=185
 #EXTINF:-1 tvg-logo="https://vn.xemtv.net/image/vtvcab19.png" group-title="VTVcab",VTVCab VieDramas
-https://freem3u.xyz/api/live/play.m3u8?vid=177
+https://tv.vietanhtv.top/vieon/vieon.php?id=vie-dramas-hd
 #EXTINF:-1 tvg-logo="https://vn.xemtv.net/image/vtvcab20.png" group-title="VTVcab",VTVCab Family
 https://freem3u.xyz/api/live/play.m3u8?vid=187
 #EXTINF:-1 tvg-logo="https://vn.xemtv.net/image/lifetv.png" group-title="VTVcab",VTVCab LifeTV
