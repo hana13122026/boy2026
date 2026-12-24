@@ -5316,7 +5316,7 @@ function toggleSourceModal() {
 
           if (loadMoreBtn) {
             loadMoreBtn.style.display = ytKeywordSearchState.items.length > 0 ? 'block' : 'none';
-            loadMoreBtn.textContent = `HIỆN THÊM (${ytKeywordSearchState.items.length} bài · API trang 1)`;
+            loadMoreBtn.textContent = `HIỆN THÊM (${ytKeywordSearchState.items.length} bài · trang 1)`;
           }
           if (!ytKeywordSearchState.items.length) {
             container.innerHTML = `<p style='text-align:center;color:#666;'>Không có kết quả cho "${qBase}".</p>`;
