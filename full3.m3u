@@ -464,6 +464,63 @@ https://freem3u.xyz/api/live/play.m3u8?vid=179
 #EXTINF:-1 tvg-logo="https://vn.xemtv.net/image/vie-network.png" group-title="VTVcab",Vie NetWork
 https://live.fptplay53.net/epzhd1/htv2hd_vhls.smil/chunklist_b5000000.m3u8
 
+#EXTINF:-1 tvg-id="vtvcab-16-hd" group-title="Kênh VTV Cab" group-logo="https://toiyeuvietnam.dpdns.org/HoiQuanLogo/Images/HinhNhom.png" tvg-logo="https://toiyeuvietnam.dpdns.org/Logo/vtvcab-16-hd/KenhCoBan.png",🗝️VTVcab 16 - On Football HD
+#KODIPROP:inputstreamaddon=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=clearkey
+#KODIPROP:inputstream.adaptive.license_key=https://247.dpdns.org/AutoKey/admin
+https://toiyeuvietnam.dpdns.org/KhongKinhDoanhTrenLinkNay/vtvcab-16-hd/KenhCoBan.m3u8
+#EXTINF:-1 tvg-id="vtvcab-3-on-sports" group-title="Kênh VTV Cab" group-logo="https://toiyeuvietnam.dpdns.org/HoiQuanLogo/Images/HinhNhom.png" tvg-logo="https://toiyeuvietnam.dpdns.org/Logo/vtvcab-3-on-sports/KenhCoBan.png",🗝️VTVcab 3 - On Sports
+#KODIPROP:inputstreamaddon=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=clearkey
+#KODIPROP:inputstream.adaptive.license_key=https://247.dpdns.org/AutoKey/admin
+https://toiyeuvietnam.dpdns.org/KhongKinhDoanhTrenLinkNay/vtvcab-3-on-sports/KenhCoBan.m3u8
+#EXTINF:-1 tvg-id="vtvcab-18-on-sports-news" group-title="Kênh VTV Cab" group-logo="https://toiyeuvietnam.dpdns.org/HoiQuanLogo/Images/HinhNhom.png" tvg-logo="https://toiyeuvietnam.dpdns.org/Logo/vtvcab-18-on-sports-news/KenhCoBan.png",🗝️VTVcab 18 - On Sports News
+#KODIPROP:inputstreamaddon=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=clearkey
+#KODIPROP:inputstream.adaptive.license_key=https://247.dpdns.org/AutoKey/admin
+https://toiyeuvietnam.dpdns.org/KhongKinhDoanhTrenLinkNay/vtvcab-18-on-sports-news/KenhCoBan.m3u8
+#EXTINF:-1 tvg-id="vtvcab-23-golf-channel" group-title="Kênh VTV Cab" group-logo="https://toiyeuvietnam.dpdns.org/HoiQuanLogo/Images/HinhNhom.png" tvg-logo="https://toiyeuvietnam.dpdns.org/Logo/vtvcab-23-golf-channel/KenhCoBan.png",VTVcab 23 - Golf Channel
+https://toiyeuvietnam.dpdns.org/KhongKinhDoanhTrenLinkNay/vtvcab-23-golf-channel/KenhCoBan.m3u8
+#EXTINF:-1 tvg-id="vtvcab-6-on-sports" group-title="Kênh VTV Cab" group-logo="https://toiyeuvietnam.dpdns.org/HoiQuanLogo/Images/HinhNhom.png" tvg-logo="https://toiyeuvietnam.dpdns.org/Logo/vtvcab-6-on-sports/KenhCoBan.png",🗝️VTVcab 6 - On Sports +
+#KODIPROP:inputstreamaddon=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=dash
+#KODIPROP:inputstream.adaptive.license_type=clearkey
+#KODIPROP:inputstream.adaptive.license_key=https://247.dpdns.org/AutoKey/admin
+https://toiyeuvietnam.dpdns.org/KhongKinhDoanhTrenLinkNay/vtvcab-6-on-sports/KenhCoBan.m3u8
+#EXTINF:-1 tvg-id="vtvcab-1-vie-giai-tri-hd" group-title="Kênh VTV Cab" group-logo="https://toiyeuvietnam.dpdns.org/HoiQuanLogo/Images/HinhNhom.png" tvg-logo="https://toiyeuvietnam.dpdns.org/Logo/vtvcab-1-vie-giai-tri-hd/KenhCoBan.png",VTVcab 1 - Vie Giải Trí HD
+https://toiyeuvietnam.dpdns.org/KhongKinhDoanhTrenLinkNay/vtvcab-1-vie-giai-tri-hd/KenhCoBan.m3u8
+#EXTINF:-1 tvg-id="vtvcab-2-phim-viet-hd" group-title="Kênh VTV Cab" group-logo="https://toiyeuvietnam.dpdns.org/HoiQuanLogo/Images/HinhNhom.png" tvg-logo="https://toiyeuvietnam.dpdns.org/Logo/vtvcab-2-phim-viet-hd/KenhCoBan.png",VTVcab 2 - Phim Việt HD
+https://toiyeuvietnam.dpdns.org/KhongKinhDoanhTrenLinkNay/vtvcab-2-phim-viet-hd/KenhCoBan.m3u8
+#EXTINF:-1 tvg-id="vtvcab10-on-cine-hd" group-title="Kênh VTV Cab" group-logo="https://toiyeuvietnam.dpdns.org/HoiQuanLogo/Images/HinhNhom.png" tvg-logo="https://toiyeuvietnam.dpdns.org/Logo/vtvcab10-on-cine-hd/KenhCoBan.png",VTVcab10 - On Cine HD
+https://toiyeuvietnam.dpdns.org/KhongKinhDoanhTrenLinkNay/vtvcab10-on-cine-hd/KenhCoBan.m3u8
+#EXTINF:-1 tvg-id="vtvcab19-vie-dramas" group-title="Kênh VTV Cab" group-logo="https://toiyeuvietnam.dpdns.org/HoiQuanLogo/Images/HinhNhom.png" tvg-logo="https://toiyeuvietnam.dpdns.org/Logo/vtvcab19-vie-dramas/KenhCoBan.png",VTVcab19 – Vie Dramas
+https://toiyeuvietnam.dpdns.org/KhongKinhDoanhTrenLinkNay/vtvcab19-vie-dramas/KenhCoBan.m3u8
+#EXTINF:-1 tvg-id="vtvcab-8-bi-bi-sd" group-title="Kênh VTV Cab" group-logo="https://toiyeuvietnam.dpdns.org/HoiQuanLogo/Images/HinhNhom.png" tvg-logo="https://toiyeuvietnam.dpdns.org/Logo/vtvcab-8-bi-bi-sd/KenhCoBan.png",VTVcab 8 Bibi SD
+https://toiyeuvietnam.dpdns.org/KhongKinhDoanhTrenLinkNay/vtvcab-8-bi-bi-sd/KenhCoBan.m3u8
+#EXTINF:-1 tvg-id="vtvcab-21-cartoon-kids-hd" group-title="Kênh VTV Cab" group-logo="https://toiyeuvietnam.dpdns.org/HoiQuanLogo/Images/HinhNhom.png" tvg-logo="https://toiyeuvietnam.dpdns.org/Logo/vtvcab-21-cartoon-kids-hd/KenhCoBan.png",VTVcab 21- Cartoon Kids HD
+https://toiyeuvietnam.dpdns.org/KhongKinhDoanhTrenLinkNay/vtvcab-21-cartoon-kids-hd/KenhCoBan.m3u8
+#EXTINF:-1 tvg-id="vtvcab-4-on-movies" group-title="Kênh VTV Cab" group-logo="https://toiyeuvietnam.dpdns.org/HoiQuanLogo/Images/HinhNhom.png" tvg-logo="https://toiyeuvietnam.dpdns.org/Logo/vtvcab-4-on-movies/KenhCoBan.png",Vtvcab 4 – On Movies
+https://toiyeuvietnam.dpdns.org/KhongKinhDoanhTrenLinkNay/vtvcab-4-on-movies/KenhCoBan.m3u8
+#EXTINF:-1 tvg-id="vtvcab-5-e-channel-hd" group-title="Kênh VTV Cab" group-logo="https://toiyeuvietnam.dpdns.org/HoiQuanLogo/Images/HinhNhom.png" tvg-logo="https://toiyeuvietnam.dpdns.org/Logo/vtvcab-5-e-channel-hd/KenhCoBan.png",VTVcab 5 - E Channel HD
+https://toiyeuvietnam.dpdns.org/KhongKinhDoanhTrenLinkNay/vtvcab-5-e-channel-hd/KenhCoBan.m3u8
+#EXTINF:-1 tvg-id="vtvcab-12-styletv-hd" group-title="Kênh VTV Cab" group-logo="https://toiyeuvietnam.dpdns.org/HoiQuanLogo/Images/HinhNhom.png" tvg-logo="https://toiyeuvietnam.dpdns.org/Logo/vtvcab-12-styletv-hd/KenhCoBan.png",VTVcab 12 - StyleTV HD
+https://toiyeuvietnam.dpdns.org/KhongKinhDoanhTrenLinkNay/vtvcab-12-styletv-hd/KenhCoBan.m3u8
+#EXTINF:-1 tvg-id="vtvcab15-on-music" group-title="Kênh VTV Cab" group-logo="https://toiyeuvietnam.dpdns.org/HoiQuanLogo/Images/HinhNhom.png" tvg-logo="https://toiyeuvietnam.dpdns.org/Logo/vtvcab15-on-music/KenhCoBan.png",VTVcab15 – On Music
+https://toiyeuvietnam.dpdns.org/KhongKinhDoanhTrenLinkNay/vtvcab15-on-music/KenhCoBan.m3u8
+#EXTINF:-1 tvg-id="vtvcab17-trending-tv" group-title="Kênh VTV Cab" group-logo="https://toiyeuvietnam.dpdns.org/HoiQuanLogo/Images/HinhNhom.png" tvg-logo="https://toiyeuvietnam.dpdns.org/Logo/vtvcab17-trending-tv/KenhCoBan.png",Vtvcab17 – Trending TV
+https://toiyeuvietnam.dpdns.org/KhongKinhDoanhTrenLinkNay/vtvcab17-trending-tv/KenhCoBan.m3u8
+#EXTINF:-1 tvg-id="vtvcab-20-v-family-hd" group-title="Kênh VTV Cab" group-logo="https://toiyeuvietnam.dpdns.org/HoiQuanLogo/Images/HinhNhom.png" tvg-logo="https://toiyeuvietnam.dpdns.org/Logo/vtvcab-20-v-family-hd/KenhCoBan.png",VTVcab 20 - V Family HD
+https://toiyeuvietnam.dpdns.org/KhongKinhDoanhTrenLinkNay/vtvcab-20-v-family-hd/KenhCoBan.m3u8
+#EXTINF:-1 tvg-id="vtvcab-22-life-tv-hd" group-title="Kênh VTV Cab" group-logo="https://toiyeuvietnam.dpdns.org/HoiQuanLogo/Images/HinhNhom.png" tvg-logo="https://toiyeuvietnam.dpdns.org/Logo/vtvcab-22-life-tv-hd/KenhCoBan.png",VTVcab 22 - Life TV HD
+https://toiyeuvietnam.dpdns.org/KhongKinhDoanhTrenLinkNay/vtvcab-22-life-tv-hd/KenhCoBan.m3u8
+#EXTINF:-1 tvg-id="vtvcab-9-infotv-hd" group-title="Kênh VTV Cab" group-logo="https://toiyeuvietnam.dpdns.org/HoiQuanLogo/Images/HinhNhom.png" tvg-logo="https://toiyeuvietnam.dpdns.org/Logo/vtvcab-9-infotv-hd/KenhCoBan.png",VTVcab 9 - InfoTV HD
+https://toiyeuvietnam.dpdns.org/KhongKinhDoanhTrenLinkNay/vtvcab-9-infotv-hd/KenhCoBan.m3u8
+#EXTINF:-1 tvg-id="o2tv" group-title="Kênh VTV Cab" group-logo="https://toiyeuvietnam.dpdns.org/HoiQuanLogo/Images/HinhNhom.png" tvg-logo="https://toiyeuvietnam.dpdns.org/Logo/o2tv/KenhCoBan.png",O2TV
+https://toiyeuvietnam.dpdns.org/KhongKinhDoanhTrenLinkNay/o2tv/KenhCoBan.m3u8
+
 #EXTINF:-1 tvg-logo="https://vn.xemtv.net/image/btv9.png" group-title="XemTV",BTV9
 https://live.fptplay53.net/fnxsd1/btv9_hls.smil/chunklist.m3u8
 
