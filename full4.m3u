@@ -444,9 +444,9 @@ https://vmttv.dpdns.org/tv360/?id=vtvcab-2-phim-viet-hd
 #EXTINF:-1 tvg-logo="https://vn.xemtv.net/image/vtvcab4.jpg" group-title="VTVcab",VTVcab On Movies
 https://vtvgolive-vtvcab.vtvdigital.vn/2pMqmEW2YMPP8MlMgigI4Q/1798268280/vtvcabvtvgo/VAN_HOA/index.m3u8
 #EXTINF:-1 tvg-logo="https://vn.xemtv.net/image/vtvcab5.png" group-title="VTVcab",VTVCab Echannel
-https://freem3u.xyz/api/live/play.m3u8?vid=182
+https://vtvgolive-vtvcab.vtvdigital.vn/G3SlB291AHimD2nIhTEskQ/1798516608/vtvcabvtvgo/E_CHANNEL/index.m3u8
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/vuminhthanh12/Logo/refs/heads/main/ono2tv.png" group-title="VTVcab",VTVCab ono2tv
-https://freem3u.xyz/api/live/play.m3u8?vid=136
+https://vtvgolive-vtvcab.vtvdigital.vn/scZBYDhj4FZn7d18w120Jw/1798516724/vtvcabvtvgo/O2_TV/index.m3u8
 #EXTINF:-1 tvg-logo="https://vn.xemtv.net/image/vtvcab8.png" group-title="VTVcab",VTVCab BiBi TV
 https://freem3u.xyz/api/live/play.m3u8?vid=178
 #EXTINF:-1 tvg-logo="https://vn.xemtv.net/image/vtvcab9.png" group-title="VTVcab",VTVCab InFotv
@@ -454,11 +454,11 @@ https://freem3u.xyz/api/live/play.m3u8?vid=189
 #EXTINF:-1 tvg-logo="https://vn.xemtv.net/image/vtvcab10.png" group-title="VTVcab",VTVCab OnCine
 https://freem3u.xyz/api/live/play.m3u8?vid=176
 #EXTINF:-1 tvg-logo="https://vn.xemtv.net/image/styletv.png" group-title="VTVcab",VTVCab STYLE TV
-https://freem3u.xyz/api/live/play.m3u8?vid=184
+https://vtvgolive-vtvcab.vtvdigital.vn/VzRBRU2n88vVuqPeCcj5rw/1798516816/vtvcabvtvgo/STYLE_TV_HD/index.m3u8
 #EXTINF:-1 tvg-logo="https://vn.xemtv.net/image/vtvcab15.png" group-title="VTVcab",VTVCab ONTRENDING
 https://vtvgolive-vtvcab.vtvdigital.vn/anaqWrTsK5yXkA3SysRlCQ/1798268171/vtvcabvtvgo/YEAH1_TV/index.m3u8
 #EXTINF:-1 tvg-logo="https://vietanhtv.id.vn/logo/onmusic.png" group-title="VTVcab",VTVCab On Music 
-https://freem3u.xyz/api/live/play.m3u8?vid=185
+https://vtvgolive-vtvcab.vtvdigital.vn/O-mswYko7s0R1JJOwUbyNw/1798516895/vtvcabvtvgo/M_CHANNEL/index.m3u8
 #EXTINF:-1 tvg-logo="https://vn.xemtv.net/image/vtvcab19.png" group-title="VTVcab",VTVCab VieDramas
 https://tv.vietanhtv.top/vieon/vieon.php?id=vie-dramas-hd
 #EXTINF:-1 tvg-logo="https://vn.xemtv.net/image/vtvcab19.png" group-title="VTVcab",VTVCab VieDramas
