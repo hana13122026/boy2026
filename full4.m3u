@@ -448,7 +448,7 @@ https://vtvgolive-vtvcab.vtvdigital.vn/G3SlB291AHimD2nIhTEskQ/1798516608/vtvcabv
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/vuminhthanh12/Logo/refs/heads/main/ono2tv.png" group-title="VTVcab",VTVCab ono2tv
 https://vtvgolive-vtvcab.vtvdigital.vn/scZBYDhj4FZn7d18w120Jw/1798516724/vtvcabvtvgo/O2_TV/index.m3u8
 #EXTINF:-1 tvg-logo="https://vn.xemtv.net/image/vtvcab8.png" group-title="VTVcab",VTVCab BiBi TV
-https://freem3u.xyz/api/live/play.m3u8?vid=178
+http://tldigital-vtvcab-tl4941320.duckdns.org:18080/263.m3u8?AdaptiveType=HLS
 #EXTINF:-1 tvg-logo="https://vn.xemtv.net/image/vtvcab9.png" group-title="VTVcab",VTVCab InFotv
 https://vtvgolive-vtvcab.vtvdigital.vn/TCtwv3o5FkXt6YvgzDsIcg/1798606023/vtvcabvtvgo/INFO_TV/index.m3u8
 #EXTINF:-1 tvg-logo="https://vn.xemtv.net/image/vtvcab10.png" group-title="VTVcab",VTVCab OnCine
