@@ -9,13 +9,6 @@ https://vtvgo-vods.vtvdigital.vn/FOmwPVVdRKyY7mTRRq3oIg/1798361917/vtvgo-media/v
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36
 https://vtvgo-vods.vtvdigital.vn/9kgwDjbmrlv8dat68coCBA/1798362115/vtvgo-media/vod/2026/12/01/chct-saoanhchuavenha-lyly.mp4/index.m3u8
 
-#EXTINF:-1 tvg-id="sctv21hd" group-title="SCTV" tvg-logo="https://vietanhtv.id.vn/logo/sctv21.png", SCTV21 HD
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36
-#KODIPROP:inputstream.adaptive.manifest_type=mpd
-#KODIPROP:inputstream.adaptive.license_type=clearkey
-#KODIPROP:inputstream.adaptive.license_key=https://tv.vietanhtv.top/sctv/cleankey.php?id=sctv21
-https://liveatmvng.vtvprime.vn/live/data8/SCTV21/Live_DASHDRM/SCTV21.mpd
-
 #EXTINF:-1 group-title="LIVE EVENTS 🔴" tvg-logo="https://phimimg.com/uploads/movies/20261218/frankenstein-poster.webp", Ranh Giới Tội Ác
 https://s6.kkphimplayer6.com/20260120/rpn9yrOm/index.m3u8
 #EXTINF:-1 group-title="LIVE EVENTS 🔴" tvg-logo="https://phimimg.com/uploads/movies/20261218/frankenstein-poster.webp", Frankenstein
